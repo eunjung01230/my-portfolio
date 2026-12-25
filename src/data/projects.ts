@@ -164,7 +164,7 @@ if (hoursCheck) {
           pr: "https://github.com/OneMonthproJect/chagok-frontend/pull/298",
         },
         {
-          title: "사장님의 하루가 끊기지 않는 순서로 우선순위를 정했습니다",
+          title: "사장님의 하루가 끊기지 않는 순서로 우선순위를 제안했습니다",
           symptom:
             "하고 싶은 기능이 늘 남은 시간보다 많았습니다. 이미 만든 화면도 로그인에서 그림만 약 2.5MB를 받았고, 목록을 못 불러왔을 뿐인데 저장됐는지 확인하라고 안내했습니다.",
           cause:
