@@ -3,6 +3,7 @@
 // detail 이 있으면 /projects/<slug>/ 상세 페이지가 생기고, 없으면 블로그로 연결된다.
 import type { StaticImageData } from "next/image";
 import chagokImage from "@/images/chagok.png";
+import chagokReportImage from "@/images/chagok-report.png";
 import cuppickImage from "@/images/cuppick.png";
 import nolibangImage from "@/images/nolibang.png";
 import nospoImage from "@/images/nospo.png";
@@ -16,6 +17,8 @@ export type ProblemCase = {
   /** 기준: 목표 수치. 미리 정한 값이 있을 때만 적는다. */
   goal?: string;
   results: { metric: string; before: string; after: string; note?: string }[];
+  /** 결과 화면 캡처 */
+  image?: { src: StaticImageData; alt: string; caption: string };
   steps: { title: string; body: string }[];
   /** 협업: 어떻게 제안하고 합의했는지 */
   teamwork?: string;
@@ -209,6 +212,52 @@ if (hoursCheck) {
           ],
           post: "chagok/18-user-flow-priority/",
           pr: "https://github.com/OneMonthproJect/chagok-docs/pull/413",
+        },
+        {
+          title: "믿을 수 있는 숫자만 보여 주는 운영 분석을 만들었습니다",
+          symptom:
+            "예약이 0건일 때 취소율을 0%로 보여 주면 취소가 없었다는 뜻으로 읽힙니다. 예약 몇 건만으로 특정 요일이 한가하다고 말하면 우연이 경향처럼 보입니다.",
+          cause:
+            "비율마다 분모와 관찰 기간이 다른데, 이를 정하지 않으면 같은 기록에서도 다른 숫자가 나옵니다. 처음에는 서버가 건수만 주는 칸도 있어, 화면에서 비율을 다시 계산해야 했습니다.",
+          goal: "계산할 수 없거나 표본이 부족하면 단정하지 않는다",
+          results: [
+            {
+              metric: "비율 계산",
+              before: "일부는 건수만 제공",
+              after: "서버가 비율까지 제공",
+            },
+            {
+              metric: "날짜 범위를 넘는 조회",
+              before: "500",
+              after: "400",
+              note: "기간을 받는 API 네 개의 검사를 한 곳으로 모음",
+            },
+          ],
+          image: {
+            src: chagokReportImage,
+            alt: "차곡 운영 분석 화면. 예약 24건, 취소율 12.5퍼센트, 노쇼율 20퍼센트와 각 비율의 분모가 함께 보인다",
+            caption: "비율 옆에 분모를 함께 표시한 최종 화면. 시연용 가상 데이터입니다.",
+          },
+          steps: [
+            {
+              title: "지표마다 분모 정하기",
+              body: "취소율은 기간 안의 모든 예약으로 나눕니다. 노쇼율은 취소를 뺀 지난 예약으로만 나눕니다. 아직 오지 않은 날의 예약은 노쇼일 수 없기 때문입니다.",
+            },
+            {
+              title: "모르는 것을 모른다고 표시",
+              body: "분모가 0이면 비율을 비워 두고, 취소를 뺀 예약이 10건 미만이면 경향을 말하지 않습니다. 노쇼 뒤 30일이 지나지 않은 고객은 관찰 중으로 따로 세어, 재방문 회복률이 실제보다 낮게 보이지 않게 했습니다.",
+            },
+            {
+              title: "검증",
+              body: "관찰 기간과 표본 수의 경계값을 시험했습니다. 최종 통합 검증에서는 통계 기대값 6,995건 중 불일치가 0건이었습니다.",
+            },
+          ],
+          insights: [
+            "비율과 분모를 함께 보여 주면 사용자가 숫자를 얼마나 믿을지 스스로 판단할 수 있습니다.",
+            "시연용 데이터로만 확인했습니다. 이 지표가 실제 정비소의 결정에 도움이 되는지는 아직 알지 못합니다.",
+          ],
+          post: "chagok/05-report-metrics/",
+          pr: "https://github.com/OneMonthproJect/chagok-backend/pull/243",
         },
       ],
     },

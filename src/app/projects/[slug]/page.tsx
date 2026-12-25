@@ -146,6 +146,13 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </div>
 
+          {item.image && (
+            <figure className="shot">
+              <Image src={item.image.src} alt={item.image.alt} />
+              <figcaption className="muted">{item.image.caption}</figcaption>
+            </figure>
+          )}
+
           <h3>해결 과정</h3>
           <div className={item.code ? "case-grid" : undefined}>
             <div>
