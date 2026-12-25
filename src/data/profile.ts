@@ -3,10 +3,10 @@
 export const blogUrl = "https://eunjung01230.github.io/my-blog";
 
 export const profile = {
-  name: "푸름",
-  // 지원 직군이 정해지면 바꾼다. 예: "신입 백엔드 개발자"
-  role: "신입 개발자",
-  headline: ["문제를 재현하고 측정해서 해결하는", "개발자 푸름입니다."],
+  name: "최은정",
+  // 지원 직군
+  role: "풀스택 · PM · 프로덕트 엔지니어",
+  headline: ["문제를 재현하고 측정해서 해결하는", "개발자 최은정입니다."],
   // 앞으로 넓혀 갈 방향 한 줄
   direction: "",
   email: "eunjung01230@gmail.com",
@@ -40,10 +40,11 @@ export const strengths: { title: string; points: string[] }[] = [
   },
 ];
 
-// 예: { period: "2026.02", text: "OO대학교 OO학과 졸업" }
+// 예: { period: "2026.08 ~ 2026.12", text: "OO 교육과정 수료" }
 type ResumeItem = { period: string; text: string };
 
 export const resume: { label: string; items: ResumeItem[] }[] = [
+  // 교육과정 (학력은 적지 않는다)
   { label: "EDUCATION", items: [] },
   { label: "EXPERIENCE", items: [] },
   { label: "AWARD", items: [] },
