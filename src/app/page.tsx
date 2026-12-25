@@ -10,7 +10,8 @@ export default function Home() {
     <>
       <section className="cover">
         <div className="wrap cover-title">
-          <p>{profile.role}</p>
+          <p className="cover-role">{profile.role}</p>
+          <p className="cover-other-roles">{profile.otherRoles.join(" · ")}</p>
           <h1>포트폴리오</h1>
         </div>
         <div className="cover-info">

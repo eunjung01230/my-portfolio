@@ -181,10 +181,14 @@ h3 {
   padding-block: 112px 96px;
 }
 
-.cover-title p {
-  margin: 0 0 8px;
+.cover-role {
+  margin: 0;
   font-size: 1.5rem;
   font-weight: 700;
+}
+
+.cover-other-roles {
+  margin: 4px 0 20px;
   color: var(--muted);
 }
 

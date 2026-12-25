@@ -4,11 +4,24 @@ export const blogUrl = "https://eunjung01230.github.io/my-blog";
 
 export const profile = {
   name: "최은정",
-  // 지원 직군
-  role: "풀스택 · PM · 프로덕트 엔지니어",
-  headline: ["문제를 재현하고 측정해서 해결하는", "개발자 최은정입니다."],
-  // 앞으로 넓혀 갈 방향 한 줄
-  direction: "",
+  // 주 지원 직군. 표지에 크게 나온다.
+  role: "프로덕트 엔지니어(PE)",
+  // 함께 지원하는 직군. 표지에 작게 나온다.
+  otherRoles: [
+    "프로덕트 매니저(PM)",
+    "프로덕트 분석가(PA)",
+    "풀스택",
+    "백엔드",
+    "프론트엔드",
+  ],
+  headline: [
+    "무엇을 먼저 만들지 판단하고,",
+    "직접 만들어 확인하는",
+    "프로덕트 엔지니어 최은정입니다.",
+  ],
+  // 자기소개 제목 아래 한 줄
+  direction:
+    "사용자 흐름에서 우선순위를 찾고, 화면·서버·DB까지 이어서 구현합니다.",
   email: "eunjung01230@gmail.com",
   github: "https://github.com/eunjung01230",
 };
@@ -67,6 +80,7 @@ export const stack: { title: string; names: string[]; usage: string[] }[] = [
     usage: [
       "MySQL: 차곡의 첫 스키마와 인덱스, 놀이방의 잠금과 왕복 줄이기",
       "Flyway: 차곡의 스키마 변경 이력 관리",
+      "운영 지표: 차곡의 취소율·노쇼율·재방문 회복률 기준을 정하고 API와 화면 구현",
       "Vercel: 탄천런, 노스포, 컵픽 배포",
     ],
   },
