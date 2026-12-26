@@ -12,10 +12,7 @@ export default function Roles() {
         {profile.otherRoles.map((role, i) => (
           <Fragment key={role}>
             {i > 0 && " "}
-            <span>
-              {role}
-              {i < profile.otherRoles.length - 1 && " ·"}
-            </span>
+            <span>{role}</span>
           </Fragment>
         ))}
       </p>

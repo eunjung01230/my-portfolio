@@ -259,10 +259,22 @@ svg {
   font-weight: 500;
   line-height: 1.6;
   text-wrap: balance;
+  /* 가운뎃점은 직군 앞에 붙이고, 줄 맨 앞에 온 것은 왼쪽으로 빼서 잘라 낸다. */
+  --dot: 0.55em;
+  margin-left: calc(-1 * var(--dot));
+  clip-path: inset(0 0 0 var(--dot));
 }
 
 .roles span {
+  display: inline-block;
+  padding-left: var(--dot);
   white-space: nowrap;
+}
+
+.roles span::before {
+  content: "·" / "";
+  float: left;
+  margin-left: calc(-1 * var(--dot));
 }
 
 /* 머리말 */
