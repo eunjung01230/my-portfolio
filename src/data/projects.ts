@@ -54,6 +54,8 @@ export type Project = {
   tint: string;
   /** 실제 화면. 첫 장이 대표 화면이다. phone 은 휴대폰 틀에 넣는다. */
   screens: { src: StaticImageData; alt: string; phone?: boolean }[];
+  /** 상세 페이지를 공유할 때 보이는 그림. 없으면 public/og.jpg 를 쓴다. */
+  shareImage?: { url: string; alt: string };
   detail?: {
     achievements: string[];
     constraints: { label: string; text: string }[];
@@ -302,6 +304,10 @@ if (hoursCheck) {
         alt: "놀이방 차시 영상 학습 화면. 영상 플레이어와 차시별 진도가 보인다",
       },
     ],
+    shareImage: {
+      url: "og-nolibang.jpg",
+      alt: "막힌 곳을 찾아 끝까지 고칩니다. 놀이방 차시 영상 학습 화면",
+    },
     detail: {
       achievements: [
         "강의 상세 응답: 3,286ms → 582ms",

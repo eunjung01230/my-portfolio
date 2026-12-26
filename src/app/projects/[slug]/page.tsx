@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -11,6 +11,7 @@ import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { projects, type ProblemCase } from "@/data/projects";
 import { blogProject, projectLinks } from "@/lib/links";
+import { pageMetadata } from "@/lib/metadata";
 import { keepTogether } from "@/lib/text";
 import styles from "./page.module.css";
 
@@ -22,14 +23,18 @@ export function generateStaticParams() {
   return projects.filter((p) => p.detail).map(({ slug }) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return {
-    title: project?.name,
-    description: project?.summary,
-    alternates: { canonical: "./" },
-  };
+  if (!project) return {};
+  const { name, summary, shareImage } = project;
+  return pageMetadata(
+    { title: name, description: summary, shareImage },
+    parent,
+  );
 }
 
 // 사례 옆에 붙는 체험. 열쇠는 사례의 블로그 글 경로다.

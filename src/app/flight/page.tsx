@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Flight, { type Stop } from "@/components/flight/Flight";
@@ -15,16 +15,18 @@ import Roles from "@/components/Roles";
 import { blogUrl, profile } from "@/data/profile";
 import { findProject, projects, type Project } from "@/data/projects";
 import { casePath, projectLinks } from "@/lib/links";
+import { pageMetadata } from "@/lib/metadata";
 import styles from "./page.module.css";
 
 const description =
   "종이비행기로 프로젝트를 오가며 해결한 문제를 직접 돌려 보는 화면";
 
-export const metadata: Metadata = {
-  title: "비행",
-  description,
-  alternates: { canonical: "./" },
-};
+export function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  return pageMetadata({ title: "비행", description }, parent);
+}
 
 // 출발 화면에 떠 있는 종이의 자리: 왼쪽, 위, 너비(%), 기울기(도)
 const kites = [

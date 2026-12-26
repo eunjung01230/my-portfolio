@@ -19,7 +19,7 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 | `src/data/projects.ts` | 프로젝트 목록과 문제해결. `label`은 한 줄 이름, `tint`는 화면 뒤 바탕색, `screens`는 실제 화면 |
 | `src/data/metrics.ts` | 노트 화면의 "개선 결과" 네 개. 숫자는 `projects.ts`의 사례와 같아야 합니다 |
 | `src/images/` | 프로젝트 화면(WebP)과 `brand/` 그림 |
-| `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630) |
+| `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630). 프로젝트마다 다르게 하려면 `projects.ts`의 `shareImage`에 적습니다 |
 
 글꼴은 화면에 쓰인 글자만 담아 `npm run dev`와 `npm run build` 앞에 자동으로 만듭니다. 개발 중에 새로 쓴 글자가 다른 글꼴로 보이면 `npm run font`를 실행합니다.
 
