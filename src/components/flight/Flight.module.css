@@ -6,7 +6,6 @@
   --wave: #5e95ea;
   --sea: #2459dd;
   --sun: #fff3c4;
-  --at: 0;
   --focus: var(--ink);
   position: relative;
   height: 100svh;
@@ -25,6 +24,24 @@
   --sun: #f3e6c4;
 }
 
+.air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+  pointer-events: none;
+}
+
+.air,
+.sea {
+  will-change: opacity;
+}
+
+.air[data-layer="1"],
+.sea[data-layer="1"] {
+  opacity: 0;
+}
+
 .sea {
   position: absolute;
   inset: auto 0 0;
@@ -39,11 +56,7 @@
   width: 300vw;
   max-width: none;
   height: 100%;
-  transform: translate3d(calc(var(--at) * -12vw), 0, 0);
-}
-
-.sea svg + svg {
-  transform: translate3d(calc(var(--at) * -24vw), 0, 0);
+  will-change: transform;
 }
 
 .sea path {
@@ -62,7 +75,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--sun);
-  transform: translate3d(calc(var(--at) * -4vw), 0, 0);
+  will-change: transform;
 }
 
 .track {
@@ -85,6 +98,8 @@
   padding: 84px clamp(20px, 4vw, 64px) 148px;
   scroll-snap-align: start;
   scroll-snap-stop: always;
+  /* 다음 화면을 미리 그려 두어 처음 넘길 때 멈추지 않게 한다. */
+  will-change: transform;
 }
 
 /* 항로 */
@@ -159,6 +174,7 @@
   cursor: grab;
   filter: drop-shadow(0 6px 6px rgb(5 18 50 / 0.3));
   touch-action: none;
+  will-change: transform;
 }
 
 .plane:active {

@@ -9,6 +9,7 @@ import TransferLab from "@/components/labs/TransferLab";
 import TripLab from "@/components/labs/TripLab";
 import ThemeToggle from "@/components/ThemeToggle";
 import ViewSwitch from "@/components/ViewSwitch";
+import PageFade from "@/components/PageFade";
 import Roles from "@/components/Roles";
 import { blogUrl, profile } from "@/data/profile";
 import { findProject, projects, type Project } from "@/data/projects";
@@ -198,20 +199,22 @@ const stops: Stop[] = [
 
 export default function FlightPage() {
   return (
-    <Flight
-      stops={stops}
-      header={
-        <header className={styles.header}>
-          <Link className={styles.title} href="/">
-            {profile.brand} {profile.name}
-          </Link>
-          <a className={styles.blog} href={`${blogUrl}/`}>
-            블로그 ↗
-          </a>
-          <ViewSwitch current="flight" />
-          <ThemeToggle />
-        </header>
-      }
-    />
+    <PageFade>
+      <Flight
+        stops={stops}
+        header={
+          <header className={styles.header}>
+            <Link className={styles.title} href="/">
+              {profile.brand} {profile.name}
+            </Link>
+            <a className={styles.blog} href={`${blogUrl}/`}>
+              블로그 ↗
+            </a>
+            <ViewSwitch current="flight" />
+            <ThemeToggle />
+          </header>
+        }
+      />
+    </PageFade>
   );
 }

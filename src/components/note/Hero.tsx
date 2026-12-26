@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Roles from "@/components/Roles";
 import { profile } from "@/data/profile";
@@ -17,7 +17,14 @@ const sheetShape =
 const planeShape =
   "polygon(2% 40%, 40% 22%, 98% 3%, 86% 48%, 74% 96%, 47% 66%, 32% 60%)";
 
+// 비행이나 상세 화면에서 돌아올 때는 등장 동작을 되풀이하지 않는다.
+let visited = false;
+
 export default function Hero() {
+  const [returning] = useState(() => visited);
+  useEffect(() => {
+    visited = true;
+  }, []);
   const [selected, setSelected] = useState(0);
   const [shown, setShown] = useState(0);
   const run = useRef(0);
@@ -102,7 +109,10 @@ export default function Hero() {
   const phone = project.screens[0].phone;
 
   return (
-    <section className={styles.hero} id="about">
+    <section
+      className={`${styles.hero} ${returning ? "" : styles.entering}`}
+      id="about"
+    >
       <div className={styles.picture} aria-hidden="true" />
       <div className={`wrap ${styles.grid}`}>
         <div>

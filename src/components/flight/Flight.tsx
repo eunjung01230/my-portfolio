@@ -59,15 +59,26 @@ export default function Flight({
     const palette = skies[dark ? "dark" : "light"];
     const { style } = sky;
 
-    for (const key of ["sky", "wave", "sea", "sun"] as const) {
-      style.setProperty(
-        `--${key}`,
-        `color-mix(in oklab, ${palette[from][key]} ${100 - part * 100}%, ${palette[from + 1][key]})`,
-      );
+    // 색은 구간이 바뀔 때만 칠하고, 움직이는 동안에는 투명도와 위치만 바꿔 버벅이지 않게 한다.
+    const painted = `${dark} ${from} ${near}`;
+    if (sky.dataset.painted !== painted) {
+      sky.dataset.painted = painted;
+      sky.querySelectorAll<HTMLElement>("[data-layer]").forEach((layer) => {
+        const colors = palette[from + ((from + Number(layer.dataset.layer)) % 2)];
+        for (const key of ["sky", "wave", "sea", "sun"] as const) {
+          layer.style.setProperty(`--${key}`, colors[key]);
+        }
+      });
+      style.setProperty("--ink", palette[near].ink);
+      style.setProperty("--on-ink", palette[near].onInk);
     }
-    style.setProperty("--ink", palette[near].ink);
-    style.setProperty("--on-ink", palette[near].onInk);
-    style.setProperty("--at", String(position));
+    sky.querySelectorAll<HTMLElement>('[data-layer="1"]').forEach((layer) => {
+      layer.style.opacity = String(from % 2 ? 1 - part : part);
+    });
+    sky.querySelectorAll<HTMLElement>("[data-drift]").forEach((shape) => {
+      const drift = position * Number(shape.dataset.drift);
+      shape.style.transform = `translate3d(${-drift}vw, 0, 0)`;
+    });
 
     const t = position / last;
     const unit = route.current.clientWidth / 100;
@@ -115,7 +126,13 @@ export default function Flight({
       // 상세 페이지에서 돌아왔을 때 보던 프로젝트로 이어 준다.
       const hash = near ? `#${stops[near].id}` : "";
       if (location.hash !== hash) {
-        history.replaceState(null, "", hash || location.pathname);
+        // Next 가 감싼 history.replaceState 는 페이지 이동으로 처리되어 화면을 다시 그린다.
+        History.prototype.replaceState.call(
+          history,
+          history.state,
+          "",
+          hash || location.pathname,
+        );
       }
     };
     const update = () => {
@@ -218,15 +235,40 @@ export default function Flight({
         if (target) goTo(Number(target.dataset.go));
       }}
     >
-      <div className={styles.sun} aria-hidden="true" />
-      <div className={styles.sea} aria-hidden="true">
-        <svg viewBox="0 0 3000 200" preserveAspectRatio="none">
-          <path d="M0 40q125-34 250 0t250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0V200H0Z" />
-        </svg>
-        <svg viewBox="0 0 3000 200" preserveAspectRatio="none">
-          <path d="M0 92q150 30 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0 300 0 300 0V200H0Z" />
-        </svg>
-      </div>
+      {/* 0은 짝수 번째, 1은 홀수 번째 화면의 색. 위에 놓인 1의 투명도로 섞으므로 새 색은 늘 안 보이는 쪽에만 칠한다. */}
+      {[0, 1].map((layer) => (
+        <div
+          key={layer}
+          className={styles.air}
+          data-layer={layer}
+          aria-hidden="true"
+        >
+          <div className={styles.sun} data-drift={4} />
+        </div>
+      ))}
+      {[0, 1].map((layer) => (
+        <div
+          key={layer}
+          className={styles.sea}
+          data-layer={layer}
+          aria-hidden="true"
+        >
+          <svg
+            viewBox="0 0 3000 200"
+            preserveAspectRatio="none"
+            data-drift={12}
+          >
+            <path d="M0 40q125-34 250 0t250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0 250 0V200H0Z" />
+          </svg>
+          <svg
+            viewBox="0 0 3000 200"
+            preserveAspectRatio="none"
+            data-drift={24}
+          >
+            <path d="M0 92q150 30 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0 300 0 300 0V200H0Z" />
+          </svg>
+        </div>
+      ))}
       {header}
 
       <div className={styles.track} ref={track}>

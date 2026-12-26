@@ -87,6 +87,7 @@
   background: #ffffff;
   color: #111d35;
   box-shadow: 0 20px 44px rgb(20 52 120 / 0.22);
+  will-change: transform;
 }
 
 .caption {
@@ -277,11 +278,11 @@
 
 /* 들어오면 노트에서 비행기가 날아와 프로젝트 화면으로 펼쳐진다. */
 @media (prefers-reduced-motion: no-preference) {
-  .plane {
+  .entering .plane {
     animation: arrive 1s 0.15s cubic-bezier(0.3, 0, 0.3, 1);
   }
 
-  .sheet {
+  .entering .sheet {
     animation: unfold 0.6s 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
   }
 }

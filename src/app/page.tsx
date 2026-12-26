@@ -4,6 +4,7 @@ import Hero from "@/components/note/Hero";
 import Results from "@/components/note/Results";
 import StackExplorer from "@/components/note/StackExplorer";
 import Shot from "@/components/Shot";
+import PageFade from "@/components/PageFade";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { blogUrl, process, resume, strengths } from "@/data/profile";
@@ -48,7 +49,7 @@ export default function NotePage() {
   const resumeRows = resume.filter((row) => row.items.length > 0);
 
   return (
-    <>
+    <PageFade>
       <SiteHeader view="note" />
       <main id="main">
         <Hero />
@@ -156,6 +157,6 @@ export default function NotePage() {
         )}
       </main>
       <SiteFooter />
-    </>
+    </PageFade>
   );
 }

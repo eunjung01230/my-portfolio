@@ -6,6 +6,7 @@ import LockLab from "@/components/labs/LockLab";
 import TransferLab from "@/components/labs/TransferLab";
 import TripLab from "@/components/labs/TripLab";
 import Shot from "@/components/Shot";
+import PageFade from "@/components/PageFade";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { projects, type ProblemCase } from "@/data/projects";
@@ -73,7 +74,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects.find((p) => p.detail && p.slug !== slug);
 
   return (
-    <>
+    <PageFade>
       <SiteHeader />
       <main id="main">
         <div className={`wrap ${styles.cover}`}>
@@ -224,6 +225,6 @@ export default async function ProjectPage({ params }: Props) {
         )}
       </main>
       <SiteFooter />
-    </>
+    </PageFade>
   );
 }
