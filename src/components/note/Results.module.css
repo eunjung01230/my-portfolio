@@ -175,3 +175,36 @@
     height: clamp(10px, 1.7vh, 16px);
   }
 }
+
+@media (max-width: 600px) {
+  .cards {
+    gap: 12px;
+  }
+
+  .cards a {
+    padding: 18px 20px;
+    border-radius: 22px;
+  }
+
+  .value {
+    margin-top: 4px;
+  }
+
+  .condition {
+    margin-top: 6px;
+  }
+
+  .picture {
+    padding-top: 12px;
+  }
+
+  .bar {
+    height: 10px;
+    margin-top: 6px;
+  }
+
+  .dots i {
+    width: 9px;
+    height: 9px;
+  }
+}

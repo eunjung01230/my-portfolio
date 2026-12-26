@@ -1,3 +1,4 @@
+import Dotted from "@/components/Dotted";
 import { profile } from "@/data/profile";
 import styles from "./Profile.module.css";
 
@@ -9,7 +10,7 @@ export default function Profile() {
         <div key={label}>
           <dt>{label}</dt>
           <dd>
-            <span>{text.replaceAll(" ·", "\u00a0·")}</span> {note && <small>{note}</small>}
+            <Dotted items={text.split(" · ")} /> {note && <small>{note}</small>}
           </dd>
         </div>
       ))}

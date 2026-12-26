@@ -258,20 +258,24 @@ svg {
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.6;
+}
+
+/* 가운뎃점으로 잇는 목록. 점은 항목 앞에 붙이고, 줄 맨 앞에 온 것은 왼쪽으로 빼서 잘라 낸다. */
+.dotted {
+  display: block;
   text-wrap: balance;
-  /* 가운뎃점은 직군 앞에 붙이고, 줄 맨 앞에 온 것은 왼쪽으로 빼서 잘라 낸다. */
   --dot: 0.55em;
   margin-left: calc(-1 * var(--dot));
   clip-path: inset(0 0 0 var(--dot));
 }
 
-.roles span {
+.dotted span {
   display: inline-block;
   padding-left: var(--dot);
   white-space: nowrap;
 }
 
-.roles span::before {
+.dotted span::before {
   content: "·" / "";
   float: left;
   margin-left: calc(-1 * var(--dot));
@@ -470,8 +474,13 @@ svg {
     display: none;
   }
 
+  :root {
+    --space-section: 54px;
+    --space-title: 18px;
+  }
+
   .site-footer {
-    min-height: 620px;
+    min-height: 520px;
     background:
       linear-gradient(var(--bg), transparent) 0 calc(100% - 300px) / 100% 121px
         no-repeat,

@@ -71,3 +71,9 @@
     margin-top: 10px;
   }
 }
+
+@media (max-width: 700px) {
+  .rows > li {
+    gap: 6px;
+  }
+}
