@@ -90,7 +90,7 @@
 
 @media (max-width: 600px) {
   .group {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: 6.2em minmax(0, 1fr);
   }
 
   .group button {

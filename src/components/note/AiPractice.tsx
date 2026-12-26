@@ -1,3 +1,4 @@
+import FoldItem from "@/components/FoldItem";
 import SourceLinks from "@/components/SourceLinks";
 import { aiPractice } from "@/data/evidence";
 import styles from "./AiPractice.module.css";
@@ -13,11 +14,13 @@ export default function AiPractice() {
         </p>
         <ul>
           {aiPractice.map((item) => (
-            <li key={item.title}>
+            <FoldItem key={item.title} about={item.title} more="자세히">
               <h3>{item.title}</h3>
-              <p>{item.text}</p>
-              <SourceLinks source={item.source} about={item.title} />
-            </li>
+              <p data-fold="">{item.text}</p>
+              <div data-fold="">
+                <SourceLinks source={item.source} about={item.title} />
+              </div>
+            </FoldItem>
           ))}
         </ul>
       </div>

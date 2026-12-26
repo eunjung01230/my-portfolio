@@ -30,7 +30,7 @@
   letter-spacing: -0.04em;
 }
 
-.panel li > p:not(:last-child) {
+.panel li > p {
   color: var(--text-2);
   font-size: var(--text-small);
   line-height: 1.65;

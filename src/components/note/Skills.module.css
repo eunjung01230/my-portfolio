@@ -1,4 +1,5 @@
 .rows > li {
+  --fold-top: 11px;
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
   gap: clamp(24px, 4vw, 64px);

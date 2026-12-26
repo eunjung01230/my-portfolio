@@ -1,0 +1,40 @@
+.toggle {
+  display: none;
+}
+
+@media screen and (max-width: 700px) and (scripting: enabled) {
+  .item {
+    position: relative;
+  }
+
+  .item[data-open="false"] [data-fold] {
+    display: none;
+  }
+
+  /* 제목 줄 오른쪽에 놓아 버튼 때문에 길이가 늘지 않게 한다. */
+  .toggle {
+    position: absolute;
+    top: var(--fold-top, 4px);
+    right: 0;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    min-height: 44px;
+    padding-left: 12px;
+    color: var(--accent);
+    font-size: var(--text-meta);
+    font-weight: 650;
+  }
+
+  .toggle::after {
+    content: "+" / "";
+    width: 0.7em;
+    font-size: 1.25em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .toggle[aria-expanded="true"]::after {
+    content: "−" / "";
+  }
+}
