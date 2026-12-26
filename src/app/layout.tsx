@@ -17,6 +17,8 @@ const description = `${profile.role} ${profile.name}의 포트폴리오. ${profi
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  // 구글 서치 콘솔의 소유 확인. 지우면 확인이 풀린다.
+  verification: { google: "TVnpqz0fHEa11iTBfkQOIwC511gwK4G0STHBxLUhcuk" },
   title: { default: title, template: `%s · ${title}` },
   description,
   authors: [
