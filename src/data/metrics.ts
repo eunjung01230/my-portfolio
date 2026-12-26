@@ -4,19 +4,17 @@ export type Metric = {
   /** 사례 위치: /projects/<slug>/#case-<n> */
   slug: string;
   caseNumber: number;
-  project: string;
-  /** 고르는 버튼에 쓰는 이름 */
-  name: string;
-  /** 큰 문장에 쓰는 말 (조사 포함) */
-  subject: string;
-  before: string;
-  after: string;
-  /** "으로" 또는 "로" */
-  particle: string;
-  short: string;
-  /** 고친 뒤 / 고치기 전 */
-  ratio: number;
+  title: string;
+  /** 가는 글씨로 먼저 쓰는 고치기 전 값 */
+  before?: string;
+  /** 굵은 글씨 */
+  result: string;
+  /** 굵은 글씨 뒤에 가늘게 붙는 말 */
+  unit?: string;
   condition: string;
+  /** 그림: 고치기 전 건수만큼 점을 찍거나, 전후를 막대 두 개로 비교한다. */
+  count?: number;
+  ratio?: number;
 };
 
 export const metrics: Metric[] = [
@@ -24,56 +22,41 @@ export const metrics: Metric[] = [
     id: "lock",
     slug: "chagok",
     caseNumber: 1,
-    project: "차곡",
-    name: "500 오류",
-    subject: "500 오류를",
+    title: "차곡, 동시 요청의 500 오류",
     before: "7건",
-    after: "0건",
-    particle: "으로",
-    short: "7건 → 0건",
-    ratio: 0,
+    result: "0건",
     condition: "같은 조건 240요청, 일회용 MySQL 8.0.46",
+    count: 7,
   },
   {
     id: "trip",
     slug: "nolibang",
     caseNumber: 1,
-    project: "놀이방",
-    name: "강의 상세 응답",
-    subject: "강의 상세를",
-    before: "3,286ms",
-    after: "582ms",
-    particle: "로",
-    short: "3,286 → 582ms",
-    ratio: 582 / 3286,
+    title: "놀이방, 강의 상세 응답 시간",
+    before: "3,286",
+    result: "582ms",
     condition: "원격 DB, 비회원 화면 4회 평균",
+    ratio: 582 / 3286,
   },
   {
     id: "size",
     slug: "chagok",
     caseNumber: 2,
-    project: "차곡",
-    name: "로그인 초기 전송량",
-    subject: "로그인 전송량을",
-    before: "624,592B",
-    after: "307,203B",
-    particle: "로",
-    short: "50.8% 감소",
+    title: "차곡, 로그인 화면 초기 전송량",
+    result: "50.8%",
+    unit: "감소",
+    condition:
+      "624,592B → 307,203B. 대신 FCP는 2,555ms에서 2,784ms로 늘었고, 그 기록도 남겼습니다.",
     ratio: 307203 / 624592,
-    condition: "50.8% 감소. 대신 FCP는 2,555ms에서 2,784ms로 늘었습니다.",
   },
   {
     id: "axe",
     slug: "chagok",
     caseNumber: 2,
-    project: "차곡",
-    name: "접근성 위반",
-    subject: "접근성 위반을",
+    title: "차곡, 접근성 자동 검사 위반",
     before: "53건",
-    after: "0건",
-    particle: "으로",
-    short: "53건 → 0건",
-    ratio: 0,
+    result: "0건",
     condition: "axe 자동 검사 기준",
+    count: 53,
   },
 ];
