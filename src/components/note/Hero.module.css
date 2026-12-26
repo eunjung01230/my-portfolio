@@ -271,7 +271,8 @@
   }
 
   .picture {
-    --sink: clamp(0px, (900px - 100svh) * 0.4, 56px);
+    /* 노트 그림의 윗선이 버튼 아래에 오는 만큼 내린다. */
+    --sink: clamp(0px, (1024px - 100svh) * 0.48, 210px);
     bottom: calc(-1 * var(--sink));
     height: calc(100% + var(--sink));
     /* 내려간 만큼 일찍 옅어져 그림이 기본 정보 앞에서 잘려 보이지 않는다. */
