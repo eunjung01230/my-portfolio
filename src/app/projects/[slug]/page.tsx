@@ -13,6 +13,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { projects, type ProblemCase } from "@/data/projects";
 import { blogProject, prUrl, projectLinks } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
+import { pdfFile } from "@/lib/pdf";
 import { keepTogether } from "@/lib/text";
 import styles from "./page.module.css";
 
@@ -97,6 +98,7 @@ export default async function ProjectPage({ params }: Props) {
                   {link.text} ↗
                 </a>
               ))}
+              <a {...pdfFile(project)}>PDF 내려받기 ↓</a>
             </p>
           </div>
           <Shot project={project} preload />

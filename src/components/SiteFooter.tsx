@@ -1,4 +1,5 @@
 import { blogUrl, profile } from "@/data/profile";
+import { pdfFile } from "@/lib/pdf";
 
 export default function SiteFooter() {
   return (
@@ -15,6 +16,7 @@ export default function SiteFooter() {
         <p className="links">
           <a href={profile.github}>GitHub ↗</a>
           <a href={`${blogUrl}/`}>학습 블로그 ↗</a>
+          <a {...pdfFile()}>포트폴리오 PDF ↓</a>
         </p>
       </div>
     </footer>

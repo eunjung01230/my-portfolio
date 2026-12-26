@@ -14,6 +14,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { blogUrl, process, resume } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
 import { blogProject, casePath, projectLinks } from "@/lib/links";
+import { pdfFile } from "@/lib/pdf";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "./" } };
@@ -29,6 +30,7 @@ function Links({ project }: { project: Project }) {
           {link.text} ↗
         </a>
       ))}
+      {project.detail && <a {...pdfFile(project)}>PDF 내려받기 ↓</a>}
     </p>
   );
 }

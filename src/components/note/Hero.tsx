@@ -7,6 +7,7 @@ import { flushSync } from "react-dom";
 import Roles from "@/components/Roles";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
+import { pdfFile } from "@/lib/pdf";
 import { prefersReducedMotion } from "@/lib/motion";
 import { keepTogether } from "@/lib/text";
 import styles from "./Hero.module.css";
@@ -139,6 +140,9 @@ export default function Hero() {
             <Link className="text-link" href="/flight/">
               비행하며 둘러보기
             </Link>
+            <a className="text-link" {...pdfFile()}>
+              포트폴리오 PDF ↓
+            </a>
           </p>
         </div>
 

@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "npm run font",
     "build": "next build",
+    "postbuild": "node scripts/make-pdf.mjs",
     "start": "next start",
     "lint": "eslint"
   },
