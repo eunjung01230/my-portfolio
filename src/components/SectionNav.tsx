@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const sections = [
@@ -13,6 +14,7 @@ const sections = [
 /** 노트 화면의 구역 메뉴. 지금 읽는 구역을 표시한다. */
 export default function SectionNav() {
   const [active, setActive] = useState("");
+  const home = usePathname() === "/";
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,14 +33,17 @@ export default function SectionNav() {
     return () => observer.disconnect();
   }, []);
 
-  return sections.map(({ id, text, wide }) => (
-    <Link
-      key={id}
-      href={`/#${id}`}
-      className={wide ? "wide-only" : undefined}
-      aria-current={active === id ? "true" : undefined}
-    >
-      {text}
-    </Link>
-  ));
+  return sections.map(({ id, text, wide }) => {
+    const props = {
+      className: wide ? "wide-only" : undefined,
+      "aria-current": active === id ? ("true" as const) : undefined,
+      children: text,
+    };
+    // 같은 화면에서는 일반 링크를 쓴다. Link 는 주소에 ?utm 같은 꼬리표가 있으면 이동하지 않는다.
+    return home ? (
+      <a key={id} href={`#${id}`} {...props} />
+    ) : (
+      <Link key={id} href={`/#${id}`} {...props} />
+    );
+  });
 }

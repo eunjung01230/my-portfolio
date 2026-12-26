@@ -9,6 +9,7 @@ import TransferLab from "@/components/labs/TransferLab";
 import TripLab from "@/components/labs/TripLab";
 import ThemeToggle from "@/components/ThemeToggle";
 import ViewSwitch from "@/components/ViewSwitch";
+import Roles from "@/components/Roles";
 import { blogUrl, profile } from "@/data/profile";
 import { findProject, projects, type Project } from "@/data/projects";
 import { casePath, projectLinks } from "@/lib/links";
@@ -137,9 +138,7 @@ const stops: Stop[] = [
     content: (
       <>
         <div>
-          <p className={styles.lead}>
-            {profile.role} {profile.name}입니다.
-          </p>
+          <Roles />
           <h1 className={styles.headline}>
             {profile.headline[0]}
             <br />

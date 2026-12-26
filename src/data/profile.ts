@@ -6,7 +6,7 @@ export const profile = {
   name: "최은정",
   brand: "Aven",
   role: "프로덕트 엔지니어",
-  // 함께 지원하는 직군. 맨 아래 연락처에 나온다.
+  // 함께 지원하는 직군. 첫 화면에 나온다.
   otherRoles: [
     "프로덕트 매니저(PM)",
     "프로덕트 분석가(PA)",

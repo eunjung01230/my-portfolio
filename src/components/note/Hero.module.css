@@ -27,13 +27,6 @@
   padding-block: clamp(28px, 5.4vh, 60px) 36px;
 }
 
-.role {
-  margin-bottom: 12px;
-  color: var(--accent);
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 .hero h1 {
   font-size: clamp(2.5rem, 4.9vw, 4.375rem);
   font-weight: 820;
@@ -257,6 +250,80 @@
   .picker button {
     padding-inline: 8px;
     font-size: 0.875rem;
+  }
+}
+
+/* 창이 낮으면 글을 줄여 버튼이 노트 그림을 가리지 않게 한다. */
+@media (min-width: 901px) {
+  .grid {
+    padding-top: clamp(16px, 4vh, 60px);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, min(4.9vw, 7.9vh), 4.375rem);
+  }
+
+  .lead,
+  .actions {
+    margin-top: clamp(8px, 1.8vh, 22px);
+  }
+
+  .picture {
+    --sink: clamp(0px, (900px - 100svh) * 0.4, 56px);
+    bottom: calc(-1 * var(--sink));
+    height: calc(100% + var(--sink));
+  }
+}
+
+/* 들어오면 노트에서 비행기가 날아와 프로젝트 화면으로 펼쳐진다. */
+@media (prefers-reduced-motion: no-preference) {
+  .plane {
+    animation: arrive 1s 0.15s cubic-bezier(0.3, 0, 0.3, 1);
+  }
+
+  .sheet {
+    animation: unfold 0.6s 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translate(-44vw, 16vh) rotate(-16deg) scale(0.45);
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  60% {
+    transform: translate(-12vw, -13vh) rotate(-8deg) scale(0.9);
+  }
+
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  to {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes unfold {
+  from {
+    clip-path: polygon(2% 40%, 40% 22%, 98% 3%, 86% 48%, 74% 96%, 47% 66%, 32% 60%);
+    opacity: 0;
+    transform: scale(0.34, 0.29);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  to {
+    clip-path: polygon(0% 0%, 50% 0%, 100% 0%, 100% 50%, 100% 100%, 50% 100%, 0% 100%);
   }
 }
 

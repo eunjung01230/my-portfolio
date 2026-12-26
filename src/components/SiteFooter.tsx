@@ -16,9 +16,6 @@ export default function SiteFooter() {
           <a href={profile.github}>GitHub ↗</a>
           <a href={`${blogUrl}/`}>학습 블로그 ↗</a>
         </p>
-        <p className="other-roles">
-          함께 지원하는 직군: {profile.otherRoles.join(", ")}
-        </p>
       </div>
     </footer>
   );

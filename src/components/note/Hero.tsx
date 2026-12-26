@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import Roles from "@/components/Roles";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -105,9 +106,7 @@ export default function Hero() {
       <div className={styles.picture} aria-hidden="true" />
       <div className={`wrap ${styles.grid}`}>
         <div>
-          <p className={styles.role}>
-            {profile.role} {profile.name}
-          </p>
+          <Roles />
           <h1>
             {profile.headline[0]}
             <br />

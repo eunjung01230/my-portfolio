@@ -219,6 +219,30 @@ svg {
   top: 12px;
 }
 
+/* 첫 화면의 직군 */
+.roles {
+  margin-bottom: 14px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.roles strong {
+  font-weight: 800;
+}
+
+.roles p + p {
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+
+.roles span {
+  white-space: nowrap;
+}
+
 /* 머리말 */
 .site-header {
   position: sticky;
@@ -369,12 +393,6 @@ svg {
   color: var(--text);
 }
 
-.other-roles {
-  max-width: 30em;
-  margin-top: 8px;
-  font-size: 0.9375rem;
-  color: var(--text-2);
-}
 
 @media screen {
   :root[data-theme="dark"] .site-footer {
