@@ -7,6 +7,7 @@ import LockLab from "@/components/labs/LockLab";
 import SpoilerLab from "@/components/labs/SpoilerLab";
 import TransferLab from "@/components/labs/TransferLab";
 import TripLab from "@/components/labs/TripLab";
+import SiteName from "@/components/SiteName";
 import ThemeToggle from "@/components/ThemeToggle";
 import ViewSwitch from "@/components/ViewSwitch";
 import PageFade from "@/components/PageFade";
@@ -205,7 +206,7 @@ export default function FlightPage() {
         header={
           <header className={styles.header}>
             <Link className={styles.title} href="/">
-              {profile.brand} {profile.name}
+              <SiteName />
             </Link>
             <a className={styles.blog} href={`${blogUrl}/`}>
               블로그 ↗

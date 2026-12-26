@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { blogUrl, profile } from "@/data/profile";
+import { blogUrl } from "@/data/profile";
 import PlaneMark from "./PlaneMark";
 import ReadingPlane from "./ReadingPlane";
 import SectionNav from "./SectionNav";
+import SiteName from "./SiteName";
 import ThemeToggle from "./ThemeToggle";
 import ViewSwitch from "./ViewSwitch";
 
@@ -12,7 +13,7 @@ export default function SiteHeader({ view }: { view?: "note" }) {
       <div className="wrap">
         <Link className="site-title" href="/">
           <PlaneMark />
-          {profile.brand} {profile.name}
+          <SiteName />
         </Link>
         <nav className="site-nav" aria-label="주요 메뉴">
           <SectionNav />

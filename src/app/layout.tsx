@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://eunjung01230.github.io/my-portfolio/"),
   title: { default: title, template: `%s · ${title}` },
   description,
+  authors: [
+    { name: `${profile.name} ${profile.brand}`, url: profile.github },
+  ],
   openGraph: {
     title,
     description,
