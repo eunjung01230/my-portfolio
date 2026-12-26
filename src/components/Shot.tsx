@@ -17,6 +17,7 @@ export default function Shot({
       className={`${styles.stage} ${phone ? styles.phones : styles.windows}`}
       style={{ background: tint }}
       data-count={screens.length}
+      data-kind={phone ? "phone" : "window"}
     >
       {screens.map((screen) => (
         <Image
