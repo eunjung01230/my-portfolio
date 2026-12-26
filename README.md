@@ -39,3 +39,5 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 ## 배포
 
 `main`에 push하면 `.github/workflows/deploy.yml`이 https://eunjung01230.github.io/my-portfolio/ 에 배포합니다. 저장소의 Settings → Pages → Source가 **GitHub Actions**여야 합니다.
+
+배포 직후 옛 페이지를 저장해 둔 브라우저에서 화면이 깨지지 않도록, `scripts/keep-old-assets.mjs`가 이전 배포의 스타일·스크립트 파일을 하루 동안 함께 올립니다.
