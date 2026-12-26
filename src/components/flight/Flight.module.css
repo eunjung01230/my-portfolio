@@ -1,0 +1,210 @@
+.flight {
+  /* 첫 그림. 스크립트가 시작되면 프로젝트마다 바뀐다. */
+  --sky: #bcdcff;
+  --ink: #111d35;
+  --on-ink: #ffffff;
+  --wave: #5e95ea;
+  --sea: #2459dd;
+  --sun: #fff3c4;
+  --at: 0;
+  --focus: var(--ink);
+  position: relative;
+  height: 100svh;
+  min-height: 660px;
+  overflow: hidden;
+  background: var(--sky);
+  color: var(--ink);
+}
+
+:global(:root[data-theme="dark"]) .flight {
+  --sky: #12264d;
+  --ink: #eef4ff;
+  --on-ink: #12264d;
+  --wave: #1b3f86;
+  --sea: #0d1f49;
+  --sun: #f3e6c4;
+}
+
+.sea {
+  position: absolute;
+  inset: auto 0 0;
+  height: 25%;
+  pointer-events: none;
+}
+
+.sea svg {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300vw;
+  max-width: none;
+  height: 100%;
+  transform: translate3d(calc(var(--at) * -12vw), 0, 0);
+}
+
+.sea svg + svg {
+  transform: translate3d(calc(var(--at) * -24vw), 0, 0);
+}
+
+.sea path {
+  fill: var(--wave);
+}
+
+.sea svg + svg path {
+  fill: var(--sea);
+}
+
+.sun {
+  position: absolute;
+  bottom: 19%;
+  left: 74%;
+  width: clamp(90px, 13vw, 190px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--sun);
+  transform: translate3d(calc(var(--at) * -4vw), 0, 0);
+}
+
+.track {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-behavior: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.stop {
+  display: grid;
+  flex: 0 0 100%;
+  grid-template-columns: minmax(0, 4.2fr) minmax(0, 7.8fr);
+  gap: clamp(24px, 4vw, 72px);
+  align-items: center;
+  padding: 84px clamp(20px, 4vw, 64px) 148px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* 항로 */
+.route {
+  position: absolute;
+  right: clamp(20px, 4vw, 64px);
+  bottom: 16px;
+  left: clamp(20px, 4vw, 64px);
+  z-index: 5;
+  height: 112px;
+  --focus: #ffffff;
+  color: #ffffff;
+}
+
+.route > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 78px;
+  overflow: visible;
+}
+
+.route > svg path {
+  fill: none;
+  stroke: #ffffff;
+  stroke-dasharray: 1 9;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.route button {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 48px;
+  height: 112px;
+  padding-inline: 8px;
+  font-size: 1rem;
+  font-weight: 650;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.route button::before {
+  content: "";
+  position: absolute;
+  top: var(--y);
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.route button[aria-current] {
+  font-weight: 850;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.plane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 74px;
+  margin: -46px 0 0 -37px;
+  cursor: grab;
+  filter: drop-shadow(0 6px 6px rgb(5 18 50 / 0.3));
+  touch-action: none;
+}
+
+.plane:active {
+  cursor: grabbing;
+}
+
+@media (max-width: 900px) {
+  /* 항로는 늘 화면 아래에 두고, 내용은 머리말과 바다 사이에서 세로로 넘긴다. */
+  .flight {
+    min-height: 480px;
+  }
+
+  .track {
+    top: 72px;
+  }
+
+  .stop {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    align-content: start;
+    padding: 10px 20px 168px;
+    overflow: hidden auto;
+  }
+
+  .sea {
+    z-index: 4;
+    height: 150px;
+  }
+
+  .sun {
+    bottom: 120px;
+  }
+
+  .route,
+  .route button {
+    height: 104px;
+  }
+
+  .route button {
+    min-width: 44px;
+    padding: 0;
+    font-size: 0.875rem;
+  }
+
+  .plane {
+    width: 52px;
+    margin: -34px 0 0 -26px;
+  }
+}

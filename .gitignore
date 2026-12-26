@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# scripts/subset-font.mjs 가 만든다
+/src/fonts/
+
 # production
 /build
 

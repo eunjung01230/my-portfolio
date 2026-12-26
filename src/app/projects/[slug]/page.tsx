@@ -2,8 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { blogUrl } from "@/data/profile";
-import { projects } from "@/data/projects";
+import LockLab from "@/components/labs/LockLab";
+import TransferLab from "@/components/labs/TransferLab";
+import TripLab from "@/components/labs/TripLab";
+import Shot from "@/components/Shot";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { projects, type ProblemCase } from "@/data/projects";
+import { blogProject, projectLinks } from "@/lib/links";
+import { keepTogether } from "@/lib/text";
+import styles from "./page.module.css";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +24,45 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return { title: project?.name, description: project?.summary };
+  return {
+    title: project?.name,
+    description: project?.summary,
+    alternates: { canonical: "./" },
+  };
+}
+
+// 사례 옆에 붙는 체험. 열쇠는 사례의 블로그 글 경로다.
+const labs: Record<string, React.ReactNode> = {
+  "chagok/11-lock-order-deadlock/": <LockLab />,
+  "chagok/08-frontend-performance/": <TransferLab />,
+  "nolibang/03-db-round-trip/": <TripLab />,
+};
+
+function Results({ results }: Pick<ProblemCase, "results">) {
+  return (
+    <dl className={styles.results}>
+      {results.map((result) => (
+        <div key={result.metric}>
+          <dt>
+            {result.metric}
+            {result.worse && <em>나빠짐</em>}
+          </dt>
+          <dd className={result.after.length > 12 ? styles.long : undefined}>
+            <span>
+              <span className="sr-only">고치기 전 </span>
+              {result.before}
+            </span>{" "}
+            <span aria-hidden="true">→</span>{" "}
+            <strong>
+              <span className="sr-only">고친 뒤 </span>
+              {result.after}
+            </strong>
+          </dd>
+          {result.note && <dd className={styles.note}>{result.note}</dd>}
+        </div>
+      ))}
+    </dl>
+  );
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -24,55 +70,49 @@ export default async function ProjectPage({ params }: Props) {
   const project = projects.find((p) => p.slug === slug);
   if (!project?.detail) notFound();
   const { achievements, constraints, cases } = project.detail;
+  const next = projects.find((p) => p.detail && p.slug !== slug);
 
   return (
-    <article>
-      <header className="wrap project-cover">
-        <Link href="/#projects">← 프로젝트 목록</Link>
-        <h1>{project.name}</h1>
-        <p className="lead">{project.summary}</p>
-        <p className="muted">다룰 내용</p>
-        <ol>
-          {cases.map((item, index) => (
-            <li key={item.title}>
-              <a href={`#case-${index + 1}`}>{item.title}</a>
-            </li>
-          ))}
-        </ol>
-      </header>
-
-      <section className="wrap section">
-        <h2>프로젝트 개요</h2>
-        <div className="overview">
-          {project.image && (
-            <Image src={project.image.src} alt={project.image.alt} priority />
-          )}
+    <>
+      <SiteHeader />
+      <main id="main">
+        <div className={`wrap ${styles.cover}`}>
           <div>
-            <dl className="facts">
-              <div>
-                <dt>진행 기간</dt>
-                <dd>{project.period}</dd>
-              </div>
-              <div>
-                <dt>팀 구성</dt>
-                <dd>{project.team}</dd>
-              </div>
-              <div>
-                <dt>담당 역할</dt>
-                <dd>{project.role}</dd>
-              </div>
-              <div>
-                <dt>사용 기술</dt>
-                <dd>{project.stack.join(", ")}</dd>
-              </div>
-            </dl>
-            <p className="links">
-              <a href={project.repo}>GitHub</a>
-              <a href={`${blogUrl}/projects/${project.slug}/`}>블로그 기록</a>
-              {project.demo && <a href={project.demo}>서비스 열기</a>}
+            <Link className="text-link" href={`/#${slug}`}>
+              ← 다섯 프로젝트
+            </Link>
+            <h1>{project.name}</h1>
+            <p className={styles.summary}>{project.summary}</p>
+            <p className={styles.facts}>
+              {project.team}, {project.period}
+              <br />
+              {project.role}
+              <br />
+              {project.stack.join(", ")}
             </p>
-            <h3>제약사항</h3>
-            <dl className="facts">
+            <p className="links">
+              {projectLinks(project).map((link) => (
+                <a key={link.href} href={link.href}>
+                  {link.text} ↗
+                </a>
+              ))}
+            </p>
+          </div>
+          <Shot project={project} preload />
+        </div>
+
+        <div className={`wrap ${styles.overview}`}>
+          <section>
+            <h2>핵심 성과</h2>
+            <ul>
+              {achievements.map((line) => (
+                <li key={line}>{keepTogether(line)}</li>
+              ))}
+            </ul>
+          </section>
+          <section>
+            <h2>제약사항</h2>
+            <dl>
               {constraints.map((item) => (
                 <div key={item.label}>
                   <dt>{item.label}</dt>
@@ -80,118 +120,110 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               ))}
             </dl>
-          </div>
+          </section>
+          <nav aria-label="해결한 문제">
+            <h2>해결한 문제</h2>
+            <ol>
+              {cases.map((item, index) => (
+                <li key={item.title}>
+                  <a href={`#case-${index + 1}`}>{item.title}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
-        <h3>핵심 성과</h3>
-        <ul className="bullets">
-          {achievements.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </section>
 
-      {cases.map((item, index) => (
-        <section className="wrap section" id={`case-${index + 1}`} key={item.title}>
-          <p className="label">문제해결 {index + 1}</p>
-          <h2>{item.title}</h2>
+        {cases.map((item, index) => (
+          <section
+            className={`wrap ${styles.case}`}
+            id={`case-${index + 1}`}
+            key={item.title}
+          >
+            <h2>{item.title}</h2>
+            <Results results={item.results} />
 
-          <div className="case-grid">
-            <div>
-              <h3>문제정의</h3>
-              <dl className="facts">
+            <div className={styles.why}>
+              <div>
+                <h3>문제 상황</h3>
+                <p>{item.symptom}</p>
+              </div>
+              <div>
+                <h3>원인</h3>
+                <p>{item.cause}</p>
+              </div>
+              {item.goal && (
                 <div>
-                  <dt>현상</dt>
-                  <dd>{item.symptom}</dd>
+                  <h3>판단 기준</h3>
+                  <p>{item.goal}</p>
                 </div>
-                <div>
-                  <dt>원인</dt>
-                  <dd>{item.cause}</dd>
-                </div>
-                {item.goal && (
-                  <div>
-                    <dt>기준</dt>
-                    <dd>{item.goal}</dd>
-                  </div>
-                )}
-              </dl>
-            </div>
-            <div>
-              <h3>결과</h3>
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">지표</th>
-                    <th scope="col">Before</th>
-                    <th scope="col">After</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {item.results.map((result) => (
-                    <tr key={result.metric}>
-                      <th scope="row">{result.metric}</th>
-                      <td className="before">{result.before}</td>
-                      <td className="after">{result.after}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              {item.results.map(
-                (result) =>
-                  result.note && (
-                    <p className="muted note" key={result.metric}>
-                      {result.metric}: {result.note}
-                    </p>
-                  ),
               )}
             </div>
-          </div>
 
-          {item.image && (
-            <figure className="shot">
-              <Image src={item.image.src} alt={item.image.alt} />
-              <figcaption className="muted">{item.image.caption}</figcaption>
-            </figure>
-          )}
+            {labs[item.post] && (
+              <div className={styles.lab}>{labs[item.post]}</div>
+            )}
 
-          <h3>해결 과정</h3>
-          <div className={item.code ? "case-grid" : undefined}>
-            <div>
-              <ol className="steps">
-                {item.steps.map((step) => (
-                  <li key={step.title}>
-                    <strong>{step.title}</strong>
-                    <p>{step.body}</p>
-                  </li>
-                ))}
-              </ol>
-              {item.teamwork && (
-                <p>
-                  <strong>협업</strong> {item.teamwork}
-                </p>
-              )}
-            </div>
-            {item.code && (
-              <figure className="code">
-                <figcaption>{item.code.caption}</figcaption>
-                <pre tabIndex={0}>
-                  <code>{item.code.body}</code>
-                </pre>
+            {item.image && (
+              <figure className={styles.figure}>
+                <Image src={item.image.src} alt={item.image.alt} />
+                <figcaption>{item.image.caption}</figcaption>
               </figure>
             )}
-          </div>
 
-          <h3>시사점</h3>
-          <ul className="bullets">
-            {item.insights.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-          <p className="links">
-            <a href={`${blogUrl}/projects/${item.post}`}>블로그에서 자세히 읽기</a>
-            <a href={item.pr}>PR 보기</a>
-          </p>
-        </section>
-      ))}
-    </article>
+            <div className={item.code ? styles.solve : undefined}>
+              <div>
+                <h3>해결 과정</h3>
+                <ol className={styles.steps}>
+                  {item.steps.map((step) => (
+                    <li key={step.title}>
+                      <h4>{step.title}</h4>
+                      <p>{step.body}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              {item.code && (
+                <figure className={styles.code}>
+                  <figcaption>{item.code.caption}</figcaption>
+                  <pre tabIndex={0}>
+                    <code>{item.code.body}</code>
+                  </pre>
+                </figure>
+              )}
+            </div>
+
+            <div className={styles.after}>
+              {item.teamwork && (
+                <div>
+                  <h3>팀과 정한 것</h3>
+                  <p>{item.teamwork}</p>
+                </div>
+              )}
+              <div>
+                <h3>배운 점과 한계</h3>
+                <ul>
+                  {item.insights.map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="links">
+              <a href={blogProject(item.post)}>블로그에서 자세히 읽기 ↗</a>
+              <a href={item.pr}>GitHub PR 보기 ↗</a>
+            </p>
+          </section>
+        ))}
+
+        {next && (
+          <Link className={`wrap ${styles.next}`} href={`/projects/${next.slug}/`}>
+            <span>다음 프로젝트</span>
+            <strong>{next.name}</strong>
+            <span>{next.summary}</span>
+          </Link>
+        )}
+      </main>
+      <SiteFooter />
+    </>
   );
 }

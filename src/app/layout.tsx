@@ -1,16 +1,39 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import ThemeToggle from "@/components/ThemeToggle";
-import { blogUrl, profile } from "@/data/profile";
+import localFont from "next/font/local";
+import { profile } from "@/data/profile";
 import "./globals.css";
 
+const pretendard = localFont({
+  src: "../fonts/pretendard-subset.woff2",
+  weight: "45 920",
+  variable: "--font-pretendard",
+  // 대체 글꼴의 폭은 globals.css 에서 맞춘다.
+  adjustFontFallback: false,
+});
+
 const title = `${profile.name} · Portfolio`;
-const description = `${profile.role} ${profile.name}의 포트폴리오`;
+const description = `${profile.role} ${profile.name}의 포트폴리오. ${profile.direction}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://eunjung01230.github.io/my-portfolio/"),
   title: { default: title, template: `%s · ${title}` },
   description,
-  openGraph: { title, description, type: "website", locale: "ko_KR" },
+  openGraph: {
+    title,
+    description,
+    siteName: title,
+    type: "website",
+    locale: "ko_KR",
+    images: [
+      {
+        url: "og.jpg",
+        width: 1200,
+        height: 630,
+        alt: `${profile.headline.join(" ")}. ${title}`,
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 // 첫 화면이 그려지기 전에 테마를 정해 깜빡임을 막는다. (my-blog 의 _layouts/default.html 과 같은 규칙)
@@ -27,7 +50,12 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" suppressHydrationWarning>
+    <html
+      lang="ko"
+      className={pretendard.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
@@ -35,33 +63,7 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           본문 바로가기
         </a>
-        <header className="site-header">
-          <div className="wrap">
-            <Link className="site-title" href="/">
-              {profile.name}
-            </Link>
-            <nav aria-label="주요 메뉴">
-              <Link className="nav-section" href="/#about">
-                소개
-              </Link>
-              <Link className="nav-section" href="/#stack">
-                기술
-              </Link>
-              <Link href="/#projects">프로젝트</Link>
-              <a href={`${blogUrl}/`}>블로그</a>
-            </nav>
-            <ThemeToggle />
-          </div>
-        </header>
-        <main id="main">{children}</main>
-        <footer className="site-footer">
-          <div className="wrap">
-            <span>{profile.name}</span>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <a href={profile.github}>GitHub</a>
-            <a href={`${blogUrl}/`}>학습 블로그</a>
-          </div>
-        </footer>
+        {children}
       </body>
     </html>
   );

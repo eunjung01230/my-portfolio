@@ -1,150 +1,161 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { blogUrl, profile, resume, stack, strengths } from "@/data/profile";
-import { projects } from "@/data/projects";
+import Hero from "@/components/note/Hero";
+import Results from "@/components/note/Results";
+import StackExplorer from "@/components/note/StackExplorer";
+import Shot from "@/components/Shot";
+import SiteFooter from "@/components/SiteFooter";
+import SiteHeader from "@/components/SiteHeader";
+import { blogUrl, process, resume, strengths } from "@/data/profile";
+import { projects, type Project } from "@/data/projects";
+import { casePath, projectLinks } from "@/lib/links";
+import { techGroups } from "@/lib/tech";
+import { keepTogether } from "@/lib/text";
+import styles from "./page.module.css";
 
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: "./" } };
+
+function Facts({ project }: { project: Project }) {
+  return (
+    <p className={styles.facts}>
+      {project.team}, {project.period}
+      <br />
+      {project.role}
+      <br />
+      {project.stack.join(", ")}
+    </p>
+  );
+}
+
+function Links({ project }: { project: Project }) {
+  return (
+    <p className="links">
+      {project.detail && (
+        <Link href={`/projects/${project.slug}/`}>프로젝트 자세히</Link>
+      )}
+      {projectLinks(project).map((link) => (
+        <a key={link.href} href={link.href}>
+          {link.text} ↗
+        </a>
+      ))}
+    </p>
+  );
+}
+
+export default function NotePage() {
+  const main = projects.filter((project) => project.detail);
+  const others = projects.filter((project) => !project.detail);
   const resumeRows = resume.filter((row) => row.items.length > 0);
 
   return (
     <>
-      <section className="cover">
-        <div className="wrap cover-title">
-          <p className="cover-role">{profile.role}</p>
-          <p className="cover-other-roles">{profile.otherRoles.join(" · ")}</p>
-          <h1>포트폴리오</h1>
-        </div>
-        <div className="cover-info">
-          <div className="wrap">
-            <strong>{profile.name}</strong>
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            <span className="cover-links">
-              <a href={`${blogUrl}/`}>블로그</a>
-              <a href={profile.github}>GitHub</a>
-            </span>
+      <SiteHeader view="note" />
+      <main id="main">
+        <Hero />
+        <Results />
+
+        <section className="wrap section" id="projects">
+          <h2 className="section-title">다섯 프로젝트</h2>
+          {main.map((project) => (
+            <article className={styles.main} id={project.slug} key={project.slug}>
+              <Shot project={project} />
+              <div>
+                <h3>{project.name}</h3>
+                <p className={styles.summary}>{project.summary}</p>
+                <Facts project={project} />
+                <ul className={styles.cases}>
+                  {project.detail?.cases.map((item, index) => (
+                    <li key={item.title}>
+                      <Link href={casePath(project.slug, index + 1)}>
+                        {item.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Links project={project} />
+              </div>
+            </article>
+          ))}
+          <div className={styles.others}>
+            {others.map((project) => (
+              <article id={project.slug} key={project.slug}>
+                <Shot project={project} />
+                <h3>{project.name}</h3>
+                <p className={styles.summary}>{project.summary}</p>
+                <Facts project={project} />
+                <Links project={project} />
+              </article>
+            ))}
           </div>
-        </div>
-      </section>
+          <p className={styles.all}>
+            <a className="text-link" href={`${blogUrl}/projects/`}>
+              블로그에서 전체 프로젝트 기록 보기 ↗
+            </a>
+          </p>
+        </section>
 
-      <section className="wrap section" id="about">
-        <p className="label">자기소개</p>
-        <h2 className="headline">
-          {profile.headline.map((line) => (
-            <span key={line}>{line} </span>
-          ))}
-        </h2>
-        {profile.direction && <p className="lead">{profile.direction}</p>}
-        <ol className="strengths">
-          {strengths.map((item, index) => (
-            <li key={item.title}>
-              <span className="number">{String(index + 1).padStart(2, "0")}</span>
-              <h3>{item.title}</h3>
-              <ul className="bullets">
-                {item.points.map((point) => (
-                  <li key={point}>{point}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {resumeRows.length > 0 && (
-        <section className="wrap section" id="resume">
-          <h2>경력기술서</h2>
-          <dl className="rows">
-            {resumeRows.map((row) => (
-              <div key={row.label}>
-                <dt>{row.label}</dt>
-                <dd>
-                  <ul className="bullets">
-                    {row.items.map((item) => (
-                      <li key={item.period + item.text}>
-                        {item.period} {item.text}
-                      </li>
-                    ))}
-                  </ul>
-                </dd>
+        <section className="wrap section" id="how">
+          <h2 className="section-title">문제에서 기록까지 이어서 봅니다</h2>
+          <div className={styles.path}>
+            <svg
+              viewBox="0 0 1000 60"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M4 46C90 46 120 14 210 20S330 58 420 42 540 4 630 18 770 52 940 14" />
+            </svg>
+            <span aria-hidden="true" />
+            <ol>
+              {process.map((step) => (
+                <li key={step.title}>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className={styles.strengths}>
+            {strengths.map((item) => (
+              <div key={item.title}>
+                <h3>{item.title}</h3>
+                <ul>
+                  {item.points.map((point) => (
+                    <li key={point}>{keepTogether(point)}</li>
+                  ))}
+                </ul>
               </div>
             ))}
-          </dl>
+          </div>
         </section>
-      )}
 
-      <section className="wrap section" id="stack">
-        <h2>기술 스택</h2>
-        <div className="stack">
-          {stack.map((group) => (
-            <div key={group.title}>
-              <h3>{group.title}</h3>
-              <p className="stack-names">{group.names.join(" · ")}</p>
-              <ul className="bullets">
-                {group.usage.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+        <section className="wrap section" id="stack">
+          <h2 className="section-title">기술마다 실제로 쓴 곳이 있습니다</h2>
+          <StackExplorer groups={techGroups} />
+        </section>
 
-      <section className="wrap section" id="projects">
-        <h2>참여 프로젝트</h2>
-        <ul className="project-list">
-          {projects.map((project) => (
-            <li key={project.slug}>
-              <div className="project-head">
-                <h3>
-                  {project.detail ? (
-                    <Link href={`/projects/${project.slug}/`}>{project.name}</Link>
-                  ) : (
-                    <a href={`${blogUrl}/projects/${project.slug}/`}>{project.name}</a>
-                  )}
-                </h3>
-                <p>{project.summary}</p>
-                {project.image && (
-                  <Image src={project.image.src} alt={project.image.alt} />
-                )}
-              </div>
-              <div>
-                <dl className="facts">
-                  <div>
-                    <dt>기간</dt>
-                    <dd>{project.period}</dd>
-                  </div>
-                  {project.detail && (
-                    <div>
-                      <dt>핵심 성과</dt>
-                      <dd>{project.detail.achievements[0]}</dd>
-                    </div>
-                  )}
-                  <div>
-                    <dt>담당 역할</dt>
-                    <dd>
-                      {project.team} · {project.role}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>사용 기술</dt>
-                    <dd>{project.stack.join(", ")}</dd>
-                  </div>
-                </dl>
-                <p className="links">
-                  {project.detail && (
-                    <Link href={`/projects/${project.slug}/`}>문제해결 보기</Link>
-                  )}
-                  <a href={`${blogUrl}/projects/${project.slug}/`}>블로그 기록</a>
-                  <a href={project.repo}>GitHub</a>
-                  {project.demo && <a href={project.demo}>서비스 열기</a>}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p>
-          <a href={`${blogUrl}/projects/`}>블로그에서 전체 프로젝트 보기</a>
-        </p>
-      </section>
+        {resumeRows.length > 0 && (
+          <section className="wrap section" id="resume">
+            <h2 className="section-title">걸어온 길</h2>
+            <dl className={styles.resume}>
+              {resumeRows.map((row) => (
+                <div key={row.label}>
+                  <dt>{row.label}</dt>
+                  <dd>
+                    <ul>
+                      {row.items.map((item) => (
+                        <li key={item.period + item.text}>
+                          {item.period} {item.text}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        )}
+      </main>
+      <SiteFooter />
     </>
   );
 }

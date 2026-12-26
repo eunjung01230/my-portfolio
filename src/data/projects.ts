@@ -2,11 +2,13 @@
 // 사실은 my-blog 의 _data/projects.yml 과 _project_posts 글에 있는 것만 쓴다.
 // detail 이 있으면 /projects/<slug>/ 상세 페이지가 생기고, 없으면 블로그로 연결된다.
 import type { StaticImageData } from "next/image";
-import chagokImage from "@/images/chagok.png";
-import chagokReportImage from "@/images/chagok-report.png";
-import cuppickImage from "@/images/cuppick.png";
-import nolibangImage from "@/images/nolibang.png";
-import nospoImage from "@/images/nospo.png";
+import chagokImage from "@/images/chagok.webp";
+import chagokReportImage from "@/images/chagok-report.webp";
+import cuppickImage from "@/images/cuppick-m.webp";
+import cuppickStartImage from "@/images/cuppick-s.webp";
+import nolibangImage from "@/images/nolibang.webp";
+import nospoImage from "@/images/nospo.webp";
+import tanchunrunImage from "@/images/tanchunrun-m.webp";
 
 export type ProblemCase = {
   title: string;
@@ -16,7 +18,14 @@ export type ProblemCase = {
   cause: string;
   /** 기준: 목표 수치. 미리 정한 값이 있을 때만 적는다. */
   goal?: string;
-  results: { metric: string; before: string; after: string; note?: string }[];
+  /** worse: 나빠진 지표. 화면에 따로 표시한다. */
+  results: {
+    metric: string;
+    before: string;
+    after: string;
+    note?: string;
+    worse?: boolean;
+  }[];
   /** 결과 화면 캡처 */
   image?: { src: StaticImageData; alt: string; caption: string };
   steps: { title: string; body: string }[];
@@ -39,7 +48,12 @@ export type Project = {
   stack: string[];
   repo: string;
   demo?: string;
-  image?: { src: StaticImageData; alt: string };
+  /** 화면 창 위에 붙는 짧은 이름 */
+  label: string;
+  /** 화면 뒤에 깔리는 색 */
+  tint: string;
+  /** 실제 화면. 첫 장이 대표 화면이다. phone 은 휴대폰 틀에 넣는다. */
+  screens: { src: StaticImageData; alt: string; phone?: boolean }[];
   detail?: {
     achievements: string[];
     constraints: { label: string; text: string }[];
@@ -57,10 +71,18 @@ export const projects: Project[] = [
     role: "기획부터 프론트·백엔드·DB·보안·검증까지 참여",
     stack: ["React", "Spring Boot", "JPA", "MySQL", "Flyway"],
     repo: "https://github.com/OneMonthproJect/chagok-docs",
-    image: {
-      src: chagokImage,
-      alt: "차곡 예약 현황 화면. 주간 예약 캘린더와 오늘 연락할 고객 수가 보인다",
-    },
+    label: "정비소 예약 CRM",
+    tint: "#c8dfff",
+    screens: [
+      {
+        src: chagokImage,
+        alt: "차곡 예약 현황 화면. 주간 예약 캘린더와 오늘 연락할 고객 수가 보인다",
+      },
+      {
+        src: chagokReportImage,
+        alt: "차곡 운영 분석 화면. 비율 옆에 분모가 함께 보인다",
+      },
+    ],
     detail: {
       achievements: [
         "교착 상태 해결: 같은 조건 240요청에서 500 오류 7건 → 0건",
@@ -140,6 +162,7 @@ if (hoursCheck) {
               metric: "FCP",
               before: "2,555ms",
               after: "2,784ms",
+              worse: true,
               note: "나빠진 지표. Lighthouse 모바일, 로컬 측정 중앙값 (전 9회, 후 3회)",
             },
           ],
@@ -271,10 +294,14 @@ if (hoursCheck) {
     role: "수강·과제·영상 기능과 성능·검증",
     stack: ["Spring Boot", "JPA", "Spring Security", "Thymeleaf", "MySQL"],
     repo: "https://github.com/Bug-girllim/Nolibang",
-    image: {
-      src: nolibangImage,
-      alt: "놀이방 차시 영상 학습 화면. 영상 플레이어와 차시별 진도가 보인다",
-    },
+    label: "취미 학습 LMS",
+    tint: "#ecd9b4",
+    screens: [
+      {
+        src: nolibangImage,
+        alt: "놀이방 차시 영상 학습 화면. 영상 플레이어와 차시별 진도가 보인다",
+      },
+    ],
     detail: {
       achievements: [
         "강의 상세 응답: 3,286ms → 582ms",
@@ -338,10 +365,14 @@ if (hoursCheck) {
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     repo: "https://github.com/eunjung01230/NoSpo",
     demo: "https://nospo.vercel.app",
-    image: {
-      src: nospoImage,
-      alt: "노스포 홈 화면. 다 본 사람 말고, 나만큼 본 사람들과라는 문구가 보인다",
-    },
+    label: "스포일러 없는 감상 커뮤니티",
+    tint: "#3a302c",
+    screens: [
+      {
+        src: nospoImage,
+        alt: "노스포 홈 화면. 다 본 사람 말고, 나만큼 본 사람들과라는 문구가 보인다",
+      },
+    ],
   },
   {
     slug: "cuppick",
@@ -354,7 +385,16 @@ if (hoursCheck) {
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     repo: "https://github.com/eunjung01230/CupPick",
     demo: "https://cup-pick.vercel.app",
-    image: { src: cuppickImage, alt: "컵픽의 스플래시, 시작 화면, 둘러보기 홈" },
+    label: "카페 혜택을 모아 고르는 서비스",
+    tint: "#e9d6b6",
+    screens: [
+      {
+        src: cuppickImage,
+        alt: "컵픽 둘러보기 홈. 지도 위에 카페별 도보 시간이 보인다",
+        phone: true,
+      },
+      { src: cuppickStartImage, alt: "컵픽 시작 화면", phone: true },
+    ],
   },
   {
     slug: "tanchunrun",
@@ -366,5 +406,20 @@ if (hoursCheck) {
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     repo: "https://github.com/NextComm1T/tanchunrun",
     demo: "https://tanchunrun.vercel.app",
+    label: "탄천 러닝 기록 서비스",
+    tint: "#bfe2fb",
+    screens: [
+      {
+        src: tanchunrunImage,
+        alt: "탄천런 로그인 화면. 달리는 수달과 탄천에서 함께 달려요라는 문구가 보인다",
+        phone: true,
+      },
+    ],
   },
 ];
+
+export function findProject(slug: string): Project {
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) throw new Error(`없는 프로젝트: ${slug}`);
+  return project;
+}

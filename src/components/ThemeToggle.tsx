@@ -20,9 +20,8 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="라이트·다크 모드 바꾸기"
     >
-      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="1.8" />
-        <path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" />
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.5 14.2A8.8 8.8 0 0 1 9.8 3.5a8.8 8.8 0 1 0 10.7 10.7Z" />
       </svg>
     </button>
   );

@@ -1,0 +1,52 @@
+.stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 26px;
+  overflow: hidden;
+}
+
+.stage img {
+  position: absolute;
+  transition: transform 0.5s var(--ease);
+}
+
+.windows img {
+  top: 12%;
+  left: 8%;
+  width: 84%;
+  border-radius: 10px;
+  box-shadow: 0 16px 36px rgb(10 24 60 / 0.24);
+}
+
+.windows img + img {
+  top: auto;
+  right: -6%;
+  bottom: -8%;
+  left: auto;
+  width: 58%;
+}
+
+.phones img {
+  top: 12%;
+  left: 16%;
+  width: 33%;
+  border: 6px solid #16181d;
+  border-radius: 22px;
+}
+
+.phones img + img {
+  top: 22%;
+  left: 53%;
+}
+
+.phones[data-count="1"] img {
+  left: 33.5%;
+}
+
+.stage:hover img {
+  transform: translateY(-3%);
+}
+
+.stage:hover img + img {
+  transform: translate(-3%, -6%);
+}

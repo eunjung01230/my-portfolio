@@ -1,0 +1,272 @@
+/* 블로그의 수채화 바다 위에 실제 화면을 담은 종이가 놓인다. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: min(calc(100svh - 72px), 900px);
+  overflow: clip;
+}
+
+.picture {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  background: url("../../images/brand/sky-day.webp") 0 100% / cover;
+  mask-image: linear-gradient(90deg, #000 72%, transparent),
+    linear-gradient(#000 88%, transparent);
+  mask-composite: intersect;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: clamp(20px, 3vw, 48px);
+  min-height: inherit;
+  padding-block: clamp(28px, 5.4vh, 60px) 36px;
+}
+
+.role {
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 4.9vw, 4.375rem);
+  font-weight: 820;
+  line-height: 1.17;
+  letter-spacing: -0.07em;
+}
+
+.lead {
+  max-width: 25em;
+  margin-top: 18px;
+  color: var(--text-2);
+  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  align-items: center;
+  margin-top: 22px;
+}
+
+.stage {
+  align-self: center;
+  padding-top: 20px;
+}
+
+.papers {
+  position: relative;
+  aspect-ratio: 1.5;
+}
+
+.papers::before,
+.papers::after {
+  content: "";
+  position: absolute;
+  inset: 3% 2%;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--paper-1);
+  transform: rotate(-4deg);
+}
+
+.papers::after {
+  z-index: -2;
+  background: var(--paper-2);
+  transform: rotate(3deg);
+}
+
+.sheet {
+  --focus: #2459dd;
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #111d35;
+  box-shadow: 0 20px 44px rgb(20 52 120 / 0.22);
+}
+
+.caption {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding-inline: 20px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.caption strong {
+  font-size: 1.125rem;
+  letter-spacing: -0.04em;
+}
+
+.caption span {
+  overflow: hidden;
+  color: #46536b;
+  text-overflow: ellipsis;
+}
+
+.caption em {
+  color: #2459dd;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.view {
+  display: flex;
+  gap: 5%;
+  justify-content: center;
+  height: calc(100% - 56px);
+  overflow: hidden;
+}
+
+.view img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+
+.phones {
+  padding-top: 4%;
+}
+
+.phones img {
+  align-self: flex-start;
+  width: 31%;
+  height: auto;
+  border: 5px solid #16181d;
+  border-bottom: 0;
+  border-radius: 16px 16px 0 0;
+}
+
+.plane {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 200px;
+  height: 112px;
+  margin: -56px 0 0 -100px;
+  background: url("../../images/brand/plane-day.webp") center / contain no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.picker {
+  display: flex;
+  gap: 2px;
+  width: max-content;
+  max-width: 100%;
+  margin: 22px auto 0;
+  padding: 5px;
+  border-radius: 30px;
+  background: var(--panel);
+  box-shadow: 0 6px 18px rgb(20 52 120 / 0.12);
+}
+
+.picker button {
+  padding: 9px 18px;
+  border-radius: 26px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.picker button:hover {
+  color: var(--text);
+}
+
+.picker button[aria-pressed="true"] {
+  background: var(--text);
+  color: var(--bg);
+}
+
+@media screen {
+  :global(:root[data-theme="dark"]) .picture {
+    background-image: url("../../images/brand/sky-night.webp");
+  }
+
+  :global(:root[data-theme="dark"]) .plane {
+    background-image: url("../../images/brand/plane-night.webp");
+  }
+}
+
+@media screen and (max-width: 900px) {
+  :global(:root[data-theme="dark"]) .picture {
+    background-image: url("../../images/brand/sky-night-m.webp");
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding-block: 28px 30px;
+  }
+
+  .picture {
+    background-image: url("../../images/brand/sky-day-m.webp");
+    width: 150%;
+    height: auto;
+    mask-image: linear-gradient(transparent, #000 30%, #000 85%, transparent);
+    mask-composite: add;
+  }
+
+  .stage {
+    padding-top: 10px;
+  }
+
+  .caption {
+    height: 46px;
+    padding-inline: 14px;
+  }
+
+  .caption span {
+    display: none;
+  }
+
+  .view {
+    height: calc(100% - 46px);
+  }
+
+  .picker button {
+    padding-inline: 12px;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .picker button {
+    padding-inline: 8px;
+    font-size: 0.875rem;
+  }
+}
+
+@media print {
+  .hero {
+    min-height: 0;
+  }
+
+  .picture,
+  .stage {
+    display: none;
+  }
+}
