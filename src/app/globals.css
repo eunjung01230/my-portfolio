@@ -512,6 +512,13 @@ svg {
   }
 }
 
+/* 아주 좁은 화면에서는 이름과 메뉴가 붙으므로 본명만 남긴다. */
+@media (max-width: 340px) {
+  .site-header .site-name > span {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
