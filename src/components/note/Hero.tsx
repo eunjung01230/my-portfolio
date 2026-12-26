@@ -65,7 +65,7 @@ export default function Hero() {
         { clipPath: planeShape, transform: "scale(.34, .29)", offset: 0.88 },
         { clipPath: planeShape, transform: "scale(.33, .28)" },
       ],
-      { duration: 430, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards" },
+      { duration: 220, easing: "cubic-bezier(.45,0,.3,1)", fill: "forwards" },
     );
     try {
       await fold.finished;
@@ -99,7 +99,7 @@ export default function Hero() {
           transform: `translate(${width * 0.62}px, ${-height * 0.8}px) scale(.45)`,
         },
       ],
-      { duration: 950, easing: "cubic-bezier(.4,0,.5,1)" },
+      { duration: 600, easing: "cubic-bezier(.4,0,.5,1)" },
     );
     page.animate(
       [
@@ -108,10 +108,8 @@ export default function Hero() {
         { transform: "none", opacity: 1 },
       ],
       {
-        duration: 620,
-        delay: 90,
+        duration: 360,
         easing: "cubic-bezier(.2,.75,.2,1)",
-        fill: "backwards",
       },
     );
   }
