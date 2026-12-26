@@ -1,5 +1,7 @@
 import type { Metadata, ResolvingMetadata } from "next";
 
+export const siteUrl = "https://eunjung01230.github.io/my-portfolio/";
+
 /** 페이지별 제목·설명을 공유 정보에도 쓴다. 공유 정보는 통째로 바뀌므로 나머지는 layout.tsx 의 값을 이어받는다. */
 export async function pageMetadata(
   {

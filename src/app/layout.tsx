@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 const pretendard = localFont({
@@ -15,7 +16,7 @@ const title = `${profile.name} · Portfolio`;
 const description = `${profile.role} ${profile.name}의 포트폴리오. ${profile.direction}`;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://eunjung01230.github.io/my-portfolio/"),
+  metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s · ${title}` },
   description,
   authors: [
