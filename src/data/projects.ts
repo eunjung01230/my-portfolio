@@ -44,7 +44,14 @@ export type Project = {
   summary: string;
   period: string;
   team: string;
+  /** 팀에서 맡은 역할 */
   role: string;
+  /** 직접 구현한 것 */
+  work: string;
+  /** 맡은 역할 밖에서 더한 것 */
+  extra?: string;
+  /** 상세 페이지가 없는 프로젝트의 대표 사례 */
+  highlight?: { text: string; post: string };
   stack: string[];
   repo: string;
   demo?: string;
@@ -57,6 +64,10 @@ export type Project = {
   /** 상세 페이지를 공유할 때 보이는 그림. 없으면 public/og.jpg 를 쓴다. */
   shareImage?: { url: string; alt: string };
   detail?: {
+    /** 담당 범위. prs 는 "저장소#번호" */
+    scope: { area: string; work: string; prs: string[] }[];
+    /** 팀원이 맡은 것과 PR 수를 세는 기준 */
+    scopeNote: string;
     achievements: string[];
     constraints: { label: string; text: string }[];
     cases: ProblemCase[];
@@ -70,7 +81,9 @@ export const projects: Project[] = [
     summary: "정비 이력을 쌓아 다음 정비할 때를 알려 주는 정비소 예약 CRM",
     period: "2026.11.19 ~ 2026.12.09",
     team: "5인 팀",
-    role: "기획부터 프론트·백엔드·DB·보안·검증까지 참여",
+    role: "도메인 관리·프론트엔드 담당, 후반 형상관리 대행",
+    work: "고객·차량, 정비 기록, 예약 캘린더, 운영 분석 화면",
+    extra: "운영 분석·재고 API, DB 스키마, 로그인 시도 제한, 통합 검증",
     stack: ["React", "Spring Boot", "JPA", "MySQL", "Flyway"],
     repo: "https://github.com/OneMonthproJect/chagok-docs",
     label: "정비소 예약 CRM",
@@ -86,6 +99,35 @@ export const projects: Project[] = [
       },
     ],
     detail: {
+      scope: [
+        {
+          area: "프론트엔드",
+          work: "공통 통신 모듈, 고객·차량, 정비 기록, 예약 캘린더, 방문 접수와 담당 재배정, 운영 분석 화면",
+          prs: ["chagok-frontend#13", "chagok-frontend#54", "chagok-frontend#201"],
+        },
+        {
+          area: "도메인·기획",
+          work: "정비 주기 규칙과 경계값 검증, 부딪치는 정책의 선택지 정리, 문서와 구현 대조",
+          prs: ["chagok-docs#266", "chagok-docs#199"],
+        },
+        {
+          area: "백엔드 (추가)",
+          work: "JWT 인증 기반, 운영 브리핑·분석과 재고 API, 로그인 시도 제한, 교착 상태 해결",
+          prs: ["chagok-backend#16", "chagok-backend#205", "chagok-backend#247"],
+        },
+        {
+          area: "DB (추가)",
+          work: "첫 스키마, 확장 스키마, 조회 인덱스와 중복 방지 제약",
+          prs: ["chagok-backend#5", "chagok-backend#254", "chagok-backend#306"],
+        },
+        {
+          area: "검증·형상관리 (추가)",
+          work: "최종 통합 검증 진행과 결과 문서, 11월 30일부터 12월 8일까지 형상관리 대행",
+          prs: ["chagok-docs#416", "chagok-docs#270"],
+        },
+      ],
+      scopeNote:
+        "예약 등록·변경 화면, 로그인 API, 예약 중복을 막는 잠금은 팀원이 구현했습니다. 세 저장소에서 머지된 PR 656개 중 392개를 올렸고, 문서와 릴리스 PR도 포함한 수입니다. 구현에는 Claude Code를 함께 썼습니다.",
       achievements: [
         "교착 상태 해결: 같은 조건 240요청에서 500 오류 7건 → 0건",
         "로그인 화면 전송량: 624,592B → 307,203B (50.8% 감소)",
@@ -293,7 +335,8 @@ if (hoursCheck) {
     summary: "강의 영상, 과제 평가, 작품 공유를 하나로 이은 취미 LMS",
     period: "2026.11.09 ~ 2026.11.12",
     team: "4인 팀",
-    role: "수강·과제·영상 기능과 성능·검증",
+    role: "수강·과제·영상 기능과 성능·검증 담당",
+    work: "수강 신청과 대기열, 과제 제출·재제출, 영상 구간 재생과 이어보기",
     stack: ["Spring Boot", "JPA", "Spring Security", "Thymeleaf", "MySQL"],
     repo: "https://github.com/Bug-girllim/Nolibang",
     label: "취미 학습 LMS",
@@ -309,6 +352,30 @@ if (hoursCheck) {
       alt: "막힌 곳을 찾아 끝까지 고칩니다. 놀이방 차시 영상 학습 화면",
     },
     detail: {
+      scope: [
+        {
+          area: "수강",
+          work: "수강 신청, 분반 자동 배정, 대기열과 자동 확정, 취소",
+          prs: ["Nolibang#28"],
+        },
+        {
+          area: "과제·작품",
+          work: "최종 과제 제출·수정·재제출, 작품 등록과 성장 기록",
+          prs: ["Nolibang#35", "Nolibang#40"],
+        },
+        {
+          area: "영상",
+          work: "구간 재생, 강사·관리자 영상 업로드, 이어보기",
+          prs: ["Nolibang#81", "Nolibang#135"],
+        },
+        {
+          area: "성능·검증",
+          work: "반복 조회 묶기, 원격 DB 왕복 줄이기, 실제 요청으로 기능 점검과 버그 수정",
+          prs: ["Nolibang#106", "Nolibang#116", "Nolibang#150"],
+        },
+      ],
+      scopeNote:
+        "강사의 과제 평가와 수료 처리, 작품 게시판, 알림과 문의는 팀원이 만들었습니다. 영상 화면과 진도 계산의 첫 버전도 팀원이 만들었고, 그 위에 구간 재생과 이어보기를 더했습니다. 구현과 검증에는 Claude Code를 함께 썼습니다.",
       achievements: [
         "강의 상세 응답: 3,286ms → 582ms",
         "홈 응답: 1,030ms → 19ms",
@@ -368,6 +435,11 @@ if (hoursCheck) {
     period: "2026.09.23",
     team: "개인",
     role: "기획·화면·서버·DB·배포",
+    work: "진도별 공개 규칙, 글·댓글, 신고와 관리자 화면 (로그인은 시연 사용자 전환)",
+    highlight: {
+      text: "잠긴 글은 가리지 않고 조회에서 뺐습니다",
+      post: "nospo/01-progress-rule/",
+    },
     stack: ["Next.js", "TypeScript", "PostgreSQL"],
     repo: "https://github.com/eunjung01230/NoSpo",
     demo: "https://nospo.vercel.app",
@@ -383,11 +455,15 @@ if (hoursCheck) {
   {
     slug: "cuppick",
     name: "컵픽",
-    summary:
-      "카페 스탬프와 쿠폰을 모아 지금 갈 카페를 고르도록 돕는 서비스 (일부 화면은 표본 데이터)",
+    summary: "카페 스탬프와 쿠폰을 모아 지금 갈 카페를 고르도록 돕는 서비스",
     period: "2026.09.16 ~ 2026.09.23",
     team: "개인",
     role: "기획·디자인·DB·인증·화면",
+    work: "소셜 로그인, DB 설계, 시작·둘러보기 화면 (지도와 매장은 표본 데이터, 혜택 저장은 미구현)",
+    highlight: {
+      text: "이메일이 같아도 계정을 합치지 않았습니다",
+      post: "cuppick/02-account-identity/",
+    },
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     repo: "https://github.com/eunjung01230/CupPick",
     demo: "https://cup-pick.vercel.app",
@@ -408,7 +484,12 @@ if (hoursCheck) {
     summary: "탄천을 달린 기록을 남기는 러닝 웹 서비스",
     period: "2026.09.08 ~ 2026.09.21",
     team: "4인 팀",
-    role: "인증·세션 백엔드와 화면",
+    role: "인증·세션 백엔드와 화면 담당",
+    work: "Google·Kakao 로그인, 30일 세션, 러닝 시작·진행과 설정 화면",
+    highlight: {
+      text: "키보드로도 러닝을 끝낼 수 있게 고쳤습니다",
+      post: "tanchunrun/10-keyboard-finish/",
+    },
     stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle"],
     repo: "https://github.com/NextComm1T/tanchunrun",
     demo: "https://tanchunrun.vercel.app",

@@ -1,21 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import type { Tech } from "@/lib/tech";
+import SourceLinks from "@/components/SourceLinks";
+import { stack } from "@/data/evidence";
+import { findProject } from "@/data/projects";
 import styles from "./StackExplorer.module.css";
 
-type Props = { groups: { title: string; items: Tech[] }[] };
+const all = stack.flatMap((group) => group.items);
 
-/** 기술을 고르면 실제로 쓴 내용과 프로젝트가 나온다. */
-export default function StackExplorer({ groups }: Props) {
-  const all = groups.flatMap((group) => group.items);
+/** 기술을 고르면 어느 프로젝트에서 무엇에 썼는지와 근거가 나온다. */
+export default function StackExplorer() {
   const [name, setName] = useState("Spring Boot");
   const tech = all.find((item) => item.name === name) ?? all[0];
 
   return (
     <div className={styles.explorer}>
       <div>
-        {groups.map((group) => (
+        {stack.map((group) => (
           <div className={styles.group} key={group.title}>
             <h3>{group.title}</h3>
             <div>
@@ -35,16 +36,22 @@ export default function StackExplorer({ groups }: Props) {
       </div>
       <div className={styles.usage} aria-live="polite">
         <h3>{tech.name}</h3>
-        {tech.lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        <p className={styles.jump}>
-          {tech.projects.map((project) => (
-            <a key={project.slug} href={`#${project.slug}`}>
-              {project.name} 보기
-            </a>
-          ))}
-        </p>
+        <ul>
+          {tech.uses.map((use) => {
+            const project = findProject(use.slug);
+            return (
+              <li key={use.text}>
+                <h4>
+                  <a href={`#${project.slug}`}>{project.name}</a>
+                </h4>
+                <p>{use.text}</p>
+                {use.source && (
+                  <SourceLinks source={use.source} about={use.text} />
+                )}
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </div>
   );

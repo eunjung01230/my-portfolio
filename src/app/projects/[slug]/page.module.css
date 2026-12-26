@@ -23,10 +23,8 @@
   text-wrap: balance;
 }
 
-.facts {
-  margin-bottom: 10px;
-  color: var(--muted);
-  font-size: 0.9375rem;
+.cover :global(.links) {
+  margin-top: 10px;
 }
 
 .overview {
@@ -69,6 +67,44 @@
 .overview a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+/* 담당 범위 */
+.scope {
+  padding-top: clamp(44px, 4.4vw, 68px);
+}
+
+.scope h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  letter-spacing: -0.055em;
+}
+
+.scope dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2.4fr) minmax(0, 5.6fr) minmax(0, 4.6fr);
+  gap: 0 clamp(20px, 3vw, 48px);
+  align-items: baseline;
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.scope dt {
+  font-weight: 700;
+}
+
+.scope dd {
+  color: var(--text-2);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.scope > p {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: var(--text-meta);
+  text-wrap: pretty;
 }
 
 /* 사례 */
@@ -295,6 +331,10 @@
 
   .code {
     margin-top: 0;
+  }
+
+  .scope dl > div {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

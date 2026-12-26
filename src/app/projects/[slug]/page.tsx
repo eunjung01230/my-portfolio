@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Facts from "@/components/Facts";
 import LockLab from "@/components/labs/LockLab";
 import TransferLab from "@/components/labs/TransferLab";
 import TripLab from "@/components/labs/TripLab";
@@ -10,7 +11,7 @@ import PageFade from "@/components/PageFade";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { projects, type ProblemCase } from "@/data/projects";
-import { blogProject, projectLinks } from "@/lib/links";
+import { blogProject, prUrl, projectLinks } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
 import { keepTogether } from "@/lib/text";
 import styles from "./page.module.css";
@@ -75,7 +76,7 @@ export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
   if (!project?.detail) notFound();
-  const { achievements, constraints, cases } = project.detail;
+  const { scope, scopeNote, achievements, constraints, cases } = project.detail;
   const next = projects.find((p) => p.detail && p.slug !== slug);
 
   return (
@@ -89,13 +90,7 @@ export default async function ProjectPage({ params }: Props) {
             </Link>
             <h1>{project.name}</h1>
             <p className={styles.summary}>{project.summary}</p>
-            <p className={styles.facts}>
-              {project.team}, {project.period}
-              <br />
-              {project.role}
-              <br />
-              {project.stack.join(", ")}
-            </p>
+            <Facts project={project} />
             <p className="links">
               {projectLinks(project).map((link) => (
                 <a key={link.href} href={link.href}>
@@ -138,6 +133,26 @@ export default async function ProjectPage({ params }: Props) {
             </ol>
           </nav>
         </div>
+
+        <section className={`wrap ${styles.scope}`} id="scope">
+          <h2>내가 맡은 일</h2>
+          <dl>
+            {scope.map((item) => (
+              <div key={item.area}>
+                <dt>{item.area}</dt>
+                <dd>{keepTogether(item.work)}</dd>
+                <dd className="links">
+                  {item.prs.map((pr) => (
+                    <a key={pr} href={prUrl(pr)}>
+                      {pr.replace("chagok-", "")} ↗
+                    </a>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p>{scopeNote}</p>
+        </section>
 
         {cases.map((item, index) => (
           <section

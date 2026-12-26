@@ -1,32 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Facts from "@/components/Facts";
+import AiPractice from "@/components/note/AiPractice";
 import Hero from "@/components/note/Hero";
+import Profile from "@/components/note/Profile";
 import Results from "@/components/note/Results";
+import Skills from "@/components/note/Skills";
 import StackExplorer from "@/components/note/StackExplorer";
 import Shot from "@/components/Shot";
 import PageFade from "@/components/PageFade";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { blogUrl, process, resume, strengths } from "@/data/profile";
+import { blogUrl, process, resume } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
-import { casePath, projectLinks } from "@/lib/links";
-import { techGroups } from "@/lib/tech";
-import { keepTogether } from "@/lib/text";
+import { blogProject, casePath, projectLinks } from "@/lib/links";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "./" } };
-
-function Facts({ project }: { project: Project }) {
-  return (
-    <p className={styles.facts}>
-      {project.team}, {project.period}
-      <br />
-      {project.role}
-      <br />
-      {project.stack.join(", ")}
-    </p>
-  );
-}
 
 function Links({ project }: { project: Project }) {
   return (
@@ -53,6 +43,7 @@ export default function NotePage() {
       <SiteHeader view="note" />
       <main id="main">
         <Hero />
+        <Profile />
         <Results />
 
         <section className="wrap section" id="projects">
@@ -84,6 +75,13 @@ export default function NotePage() {
                 <h3>{project.name}</h3>
                 <p className={styles.summary}>{project.summary}</p>
                 <Facts project={project} />
+                <p className={styles.highlight}>
+                  {project.highlight && (
+                    <a href={blogProject(project.highlight.post)}>
+                      {project.highlight.text}
+                    </a>
+                  )}
+                </p>
                 <Links project={project} />
               </article>
             ))}
@@ -115,24 +113,16 @@ export default function NotePage() {
               ))}
             </ol>
           </div>
-          <div className={styles.strengths}>
-            {strengths.map((item) => (
-              <div key={item.title}>
-                <h3>{item.title}</h3>
-                <ul>
-                  {item.points.map((point) => (
-                    <li key={point}>{keepTogether(point)}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
         </section>
+
+        <Skills />
 
         <section className="wrap section" id="stack">
           <h2 className="section-title">기술마다 실제로 쓴 곳이 있습니다</h2>
-          <StackExplorer groups={techGroups} />
+          <StackExplorer />
         </section>
+
+        <AiPractice />
 
         {resumeRows.length > 0 && (
           <section className="wrap section" id="resume">

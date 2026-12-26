@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Flight, { type Stop } from "@/components/flight/Flight";
 import Window from "@/components/flight/Window";
+import Facts from "@/components/Facts";
 import LockLab from "@/components/labs/LockLab";
 import SpoilerLab from "@/components/labs/SpoilerLab";
 import TransferLab from "@/components/labs/TransferLab";
@@ -47,13 +48,9 @@ function About({ project }: { project: Project }) {
     <div>
       <h2 className={styles.name}>{project.name}</h2>
       <p className={styles.summary}>{project.summary}</p>
-      <p className={styles.facts}>
-        {project.team}, {project.period}
-        <br />
-        {project.role}
-        <br />
-        {project.stack.join(", ")}
-      </p>
+      <div className={styles.facts}>
+        <Facts project={project} />
+      </div>
       <p className={styles.links}>
         {project.detail && (
           <Link href={`/projects/${project.slug}/`}>프로젝트 자세히</Link>

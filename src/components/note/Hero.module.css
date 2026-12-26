@@ -2,7 +2,8 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: min(calc(100svh - var(--header)), 900px);
+  /* 아래의 기본 정보 두 줄까지 첫 화면에 들어온다. */
+  min-height: min(calc(100svh - var(--header) - 106px), 900px);
   overflow: clip;
 }
 
@@ -273,6 +274,12 @@
     --sink: clamp(0px, (900px - 100svh) * 0.4, 56px);
     bottom: calc(-1 * var(--sink));
     height: calc(100% + var(--sink));
+    /* 내려간 만큼 일찍 옅어져 그림이 기본 정보 앞에서 잘려 보이지 않는다. */
+    mask-image: linear-gradient(90deg, #000 72%, transparent),
+      linear-gradient(
+        #000 calc(88% - var(--sink)),
+        transparent calc(100% - var(--sink))
+      );
   }
 }
 

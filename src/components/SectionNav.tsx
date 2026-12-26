@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 const sections = [
   { id: "results", text: "개선 결과", wide: true },
   { id: "projects", text: "프로젝트", wide: false },
-  { id: "how", text: "일하는 순서", wide: true },
+  { id: "skills", text: "역량", wide: false },
   { id: "stack", text: "기술", wide: false },
 ];
 

@@ -1,0 +1,24 @@
+.facts {
+  align-self: start;
+  font-size: var(--text-meta);
+  line-height: 1.6;
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: 4.4em minmax(0, 1fr);
+  gap: 0 10px;
+}
+
+.facts > div + div {
+  margin-top: 3px;
+}
+
+.facts dt {
+  font-weight: 650;
+}
+
+.facts dd {
+  color: var(--facts-ink, var(--muted));
+  text-wrap: pretty;
+}
