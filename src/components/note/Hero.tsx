@@ -25,6 +25,17 @@ export default function Hero() {
   useEffect(() => {
     visited = true;
   }, []);
+  // 고른 뒤에 받기 시작하면 빈 종이가 펼쳐지므로, 첫 화면이 뜬 뒤 나머지를 미리 받는다.
+  useEffect(() => {
+    function preloadRest() {
+      for (const { src } of projects.slice(1).flatMap((p) => p.screens)) {
+        new window.Image().src = src.src;
+      }
+    }
+    if (document.readyState === "complete") preloadRest();
+    else addEventListener("load", preloadRest, { once: true });
+    return () => removeEventListener("load", preloadRest);
+  }, []);
   const [selected, setSelected] = useState(0);
   const [shown, setShown] = useState(0);
   const run = useRef(0);

@@ -3,6 +3,7 @@ import SourceLinks from "@/components/SourceLinks";
 import { aiPractice } from "@/data/evidence";
 import styles from "./AiPractice.module.css";
 
+/** 휴대폰에서는 첫 항목만 펼쳐 둔다. */
 export default function AiPractice() {
   return (
     <section className="wrap section" id="ai">
@@ -13,8 +14,13 @@ export default function AiPractice() {
           확인하고, 그 결과를 설명하고 책임지는 일은 제가 맡습니다.
         </p>
         <ul>
-          {aiPractice.map((item) => (
-            <FoldItem key={item.title} about={item.title} more="자세히">
+          {aiPractice.map((item, index) => (
+            <FoldItem
+              key={item.title}
+              about={item.title}
+              more="자세히"
+              defaultOpen={index === 0}
+            >
               <h3>{item.title}</h3>
               <p data-fold="">{item.text}</p>
               <div data-fold="">

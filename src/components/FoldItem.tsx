@@ -7,14 +7,16 @@ import styles from "./FoldItem.module.css";
 export default function FoldItem({
   about,
   more,
+  defaultOpen = false,
   children,
 }: {
   /** 화면 읽기에서 같은 이름의 버튼을 구분하는 말 */
   about: string;
   more: string;
+  defaultOpen?: boolean;
   children: React.ReactNode;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <li className={styles.item} data-open={open}>
