@@ -8,7 +8,9 @@ import styles from "./Results.module.css";
 export default function Results() {
   return (
     <section className="wrap section" id="results">
-      <h2 className="section-title">고친 문제는 숫자와 조건을 함께 남깁니다</h2>
+      <h2 className={`section-title ${styles.title}`}>
+        고친 문제는 숫자와 조건을 함께 남깁니다
+      </h2>
       <ul className={styles.cards}>
         {metrics.map((metric) => (
           <li key={metric.id} className={styles[metric.id]}>

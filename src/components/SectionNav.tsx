@@ -4,8 +4,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const sections = [
-  { id: "results", text: "고친 문제", wide: true },
+  { id: "results", text: "개선 결과", wide: true },
   { id: "projects", text: "프로젝트", wide: false },
+  { id: "how", text: "일하는 순서", wide: true },
   { id: "stack", text: "기술", wide: false },
 ];
 

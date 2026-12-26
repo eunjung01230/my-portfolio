@@ -137,7 +137,10 @@ svg {
 }
 
 .section {
-  padding-top: clamp(80px, 9vw, 136px);
+  --gap: clamp(80px, 9vw, 136px);
+  padding-top: var(--gap);
+  /* 메뉴로 오면 위쪽 여백은 건너뛰고 제목부터 보여 준다. */
+  scroll-margin-top: calc(16px - var(--gap));
 }
 
 .section-title {
