@@ -255,9 +255,17 @@ svg {
 
 .roles p + p {
   margin-top: 4px;
+  color: var(--text-2);
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.6;
+}
+
+/* 좁은 창에서 키우면 직군이 세 줄로 늘어난다. */
+@media (min-width: 1000px) {
+  .roles p + p {
+    font-size: 0.9375rem;
+  }
 }
 
 /* 가운뎃점으로 잇는 목록. 점은 항목 앞에 붙이고, 줄 맨 앞에 온 것은 왼쪽으로 빼서 잘라 낸다. */

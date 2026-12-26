@@ -31,7 +31,7 @@
   font-size: clamp(2.5rem, 4.9vw, 4.375rem);
   font-weight: 820;
   line-height: 1.17;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.05em;
 }
 
 .lead {
@@ -39,6 +39,7 @@
   margin-top: 18px;
   color: var(--text-2);
   font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.55;
   text-wrap: balance;
 }
 
