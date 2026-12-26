@@ -13,7 +13,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { projects, type ProblemCase } from "@/data/projects";
 import { blogProject, prUrl, projectLinks } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
-import { pdfFile } from "@/lib/pdf";
+import { casePdfFile, pdfFile } from "@/lib/pdf";
 import { keepTogether } from "@/lib/text";
 import styles from "./page.module.css";
 
@@ -234,6 +234,7 @@ export default async function ProjectPage({ params }: Props) {
             <p className="links">
               <a href={blogProject(item.post)}>블로그에서 자세히 읽기 ↗</a>
               <a href={item.pr}>GitHub PR 보기 ↗</a>
+              <a {...casePdfFile(project, index + 1)}>이 사례만 PDF로 ↓</a>
             </p>
           </section>
         ))}

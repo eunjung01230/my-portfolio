@@ -6,6 +6,7 @@ import { blogUrl, profile, resume } from "@/data/profile";
 import { findProject, projects, type ProblemCase, type Project } from "@/data/projects";
 import { architecture, caseSlides, type Figure } from "@/data/slides";
 import { blogProject } from "@/lib/links";
+import { casePdfName } from "@/lib/pdf";
 import { keepTogether } from "@/lib/text";
 import styles from "./page.module.css";
 
@@ -16,16 +17,28 @@ export const dynamicParams = false;
 
 const detailed = projects.filter((project) => project.detail);
 
+/** 해결한 문제마다 하나씩 만드는 장표 */
+const singles = detailed.flatMap((project) =>
+  (project.detail?.cases ?? []).map((item, index) => ({
+    name: casePdfName(project, index + 1),
+    project,
+    item,
+  })),
+);
+
 export function generateStaticParams() {
-  return ["portfolio", ...detailed.map(({ slug }) => slug)].map((name) => ({ name }));
+  return ["portfolio", ...detailed.map(({ slug }) => slug), ...singles.map(({ name }) => name)].map(
+    (name) => ({ name }),
+  );
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { name } = await params;
   const project = projects.find(({ slug }) => slug === name);
+  const single = singles.find((entry) => entry.name === name);
   return {
     title: {
-      absolute: ["포트폴리오", project?.name, profile.name].filter(Boolean).join(" · "),
+      absolute: [single?.item.title ?? "포트폴리오", (single?.project ?? project)?.name, profile.name].filter(Boolean).join(" · "),
     },
     robots: { index: false },
   };
@@ -67,7 +80,7 @@ function Pairs({ items }: { items: [name: string, value: ReactNode][] }) {
   );
 }
 
-function Cover({ project }: { project?: Project }) {
+function Cover({ project, item }: { project?: Project; item?: ProblemCase }) {
   return (
     <Slide className={styles.cover}>
       <div className={styles.title}>
@@ -75,7 +88,24 @@ function Cover({ project }: { project?: Project }) {
           신입 {profile.role}
           {project && ` · ${project.name}`}
         </p>
-        <h1>포트폴리오</h1>
+        {item ? (
+          <>
+            <h2>{item.title}</h2>
+            <p>
+              {item.goal ? (
+                <>
+                  판단 기준 : <b>{item.goal}</b>
+                </>
+              ) : (
+                <>
+                  {item.results[0].metric} : {item.results[0].before} → <b>{item.results[0].after}</b>
+                </>
+              )}
+            </p>
+          </>
+        ) : (
+          <h1>포트폴리오</h1>
+        )}
       </div>
       <div className={styles.contact}>
         <strong>{profile.name}</strong>
@@ -337,10 +367,11 @@ function FigureBox({ label, figure }: { label: "Before" | "After"; figure: Figur
   );
 }
 
-function CaseSlides({ project, item, number }: { project: Project; item: ProblemCase; number: number }) {
+function CaseSlides({ project, item, number }: { project: Project; item: ProblemCase; number?: number }) {
   const extra = caseSlides[item.post];
   if (!extra) throw new Error(`slides.ts 에 그림이 없는 사례: ${item.post}`);
   const code = item.code ?? extra.code;
+  const tag = number ? `문제해결 ${number}` : "문제해결";
   const definition: [string, ReactNode][] = [
     ["현상", item.symptom],
     ["원인", item.cause],
@@ -349,7 +380,7 @@ function CaseSlides({ project, item, number }: { project: Project; item: Problem
   return (
     <>
       <Slide className={styles.ruled}>
-        <CaseHeader project={project} title={item.title} page={`문제해결 ${number} • 1/2`} />
+        <CaseHeader project={project} title={item.title} page={`${tag} • 1/2`} />
         <div className={styles.problem}>
           <div>
             <FigureBox label="Before" figure={extra.before} />
@@ -376,7 +407,7 @@ function CaseSlides({ project, item, number }: { project: Project; item: Problem
         </div>
       </Slide>
       <Slide className={styles.ruled}>
-        <CaseHeader project={project} title={item.title} page={`문제해결 ${number} • 2/2`} />
+        <CaseHeader project={project} title={item.title} page={`${tag} • 2/2`} />
         <div className={styles.solution}>
           <h3>해결 과정</h3>
           <div>
@@ -454,6 +485,16 @@ function Closing() {
 
 export default async function SlidesPage({ params }: Props) {
   const { name } = await params;
+  const single = singles.find((entry) => entry.name === name);
+  if (single) {
+    return (
+      <main className={styles.deck} id="main">
+        <Cover project={single.project} item={single.item} />
+        <Overview project={single.project} />
+        <CaseSlides project={single.project} item={single.item} />
+      </main>
+    );
+  }
   const only = detailed.find(({ slug }) => slug === name);
   return (
     <main className={styles.deck} id="main">

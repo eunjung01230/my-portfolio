@@ -14,7 +14,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { blogUrl, process, resume } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
 import { blogProject, casePath, projectLinks } from "@/lib/links";
-import { pdfFile } from "@/lib/pdf";
+import { casePdfFile, pdfFile } from "@/lib/pdf";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "./" } };
@@ -63,6 +63,9 @@ export default function NotePage() {
                       <Link href={casePath(project.slug, index + 1)}>
                         {item.title}
                       </Link>
+                      <a {...casePdfFile(project, index + 1)}>
+                        <span className="sr-only">{item.title} </span>PDF ↓
+                      </a>
                     </li>
                   ))}
                 </ul>

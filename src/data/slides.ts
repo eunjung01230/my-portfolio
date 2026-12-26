@@ -9,6 +9,8 @@ export type Figure = {
 };
 
 export type CaseSlides = {
+  /** 사례 PDF 의 파일 이름에 붙는 짧은 이름 */
+  label: string;
   before: Figure;
   after: Figure;
   /** projects.ts 의 사례에 code 가 없을 때 쓰는 코드 */
@@ -20,6 +22,7 @@ export type CaseSlides = {
 /** 열쇠는 사례의 블로그 글 경로 */
 export const caseSlides: Record<string, CaseSlides> = {
   "chagok/11-lock-order-deadlock/": {
+    label: "교착 상태 해결",
     before: {
       rows: [
         ["담당자 변경", "직원 행을 잠금", "정비소 행을 기다림"],
@@ -37,6 +40,7 @@ export const caseSlides: Record<string, CaseSlides> = {
     },
   },
   "chagok/08-frontend-performance/": {
+    label: "로그인 전송량 개선",
     before: {
       rows: [
         ["JS", "운영 분석·재고 화면의 코드까지 한 번에"],
@@ -75,6 +79,7 @@ export const caseSlides: Record<string, CaseSlides> = {
     },
   },
   "chagok/18-user-flow-priority/": {
+    label: "우선순위 제안",
     before: {
       rows: [
         ["예약 변경", "눈에 덜 띔", "없으면 통화 중에 막힘"],
@@ -100,6 +105,7 @@ export const caseSlides: Record<string, CaseSlides> = {
     },
   },
   "chagok/05-report-metrics/": {
+    label: "운영 분석 지표 설계",
     before: {
       rows: [
         ["예약 0건", "취소율 0%", "취소가 없었다고 읽힘"],
@@ -117,6 +123,7 @@ export const caseSlides: Record<string, CaseSlides> = {
     },
   },
   "nolibang/03-db-round-trip/": {
+    label: "DB 왕복 줄이기",
     before: {
       rows: [
         ["연결 확인", "자동 커밋 끄기", "읽기 전용 설정", "쿼리", "커밋"],

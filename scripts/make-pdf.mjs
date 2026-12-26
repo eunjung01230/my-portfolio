@@ -76,9 +76,15 @@ try {
   await mkdir(path.join(out, "pdf"), { recursive: true });
   const entries = await readdir(path.join(out, "slides"), { withFileTypes: true });
   const names = entries.filter((entry) => entry.isDirectory()).map(({ name }) => name);
-  const results = await Promise.allSettled(names.map(print));
-  const failed = results.filter(({ status }) => status === "rejected");
-  if (failed.length > 0) throw new Error(failed.map(({ reason }) => reason.message).join("\n"));
+  const failed = [];
+  // 크롬을 한꺼번에 띄우면 컴퓨터가 버거우므로 네 개씩 돌린다.
+  async function work() {
+    for (let name = names.shift(); name; name = names.shift()) {
+      await print(name).catch((error) => failed.push(error.message));
+    }
+  }
+  await Promise.all([work(), work(), work(), work()]);
+  if (failed.length > 0) throw new Error(failed.join("\n"));
 } finally {
   server.closeAllConnections();
   server.close();

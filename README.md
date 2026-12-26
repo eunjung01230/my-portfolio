@@ -34,13 +34,13 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 | `/` | 노트. 첫 화면에서 프로젝트를 고르고 아래로 읽습니다 |
 | `/flight/` | 비행. 종이비행기를 끌거나 화살표 키로 프로젝트를 오갑니다. 하늘색은 `src/components/flight/skies.ts`에 있습니다 |
 | `/projects/<slug>/` | 상세. 문제해결 사례는 `#case-1`처럼 바로 열 수 있습니다 |
-| `/slides/<이름>/` | PDF로 인쇄하는 장표(`portfolio`, `chagok`, `nolibang`). 사이트에서 연결하지 않습니다 |
+| `/slides/<이름>/` | PDF로 인쇄하는 장표(`portfolio`, `chagok`, 사례 하나는 `chagok-1`). 사이트에서 연결하지 않습니다 |
 
 두 화면은 같은 데이터를 쓰므로 내용은 한 번만 고치면 됩니다. 다크 모드 설정은 블로그와 함께 씁니다.
 
 ## PDF
 
-`npm run build`가 끝나면 `scripts/make-pdf.mjs`가 장표를 크롬으로 인쇄해 `out/pdf/`에 넣습니다. 전체 포트폴리오와, `detail`이 있는 프로젝트마다 하나씩 생깁니다. 크롬이 다른 위치에 있으면 `CHROME_PATH`에 적습니다.
+`npm run build`가 끝나면 `scripts/make-pdf.mjs`가 장표를 크롬으로 인쇄해 `out/pdf/`에 넣습니다. 전체 포트폴리오와, `detail`이 있는 프로젝트마다, 그 안의 해결한 문제마다 하나씩 생깁니다. 크롬이 다른 위치에 있으면 `CHROME_PATH`에 적습니다.
 
 글이 한 장을 넘치면 빌드가 멈추고 어느 PDF인지 알려 줍니다. 사례를 새로 쓰면 `slides.ts`에 그림도 더해야 합니다. `npm run dev`에서는 PDF가 없으므로 `/slides/portfolio/`에서 모양을 확인합니다.
 

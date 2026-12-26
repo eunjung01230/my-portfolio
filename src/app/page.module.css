@@ -40,18 +40,38 @@
   margin-block: 6px;
 }
 
-.cases a,
+.cases li {
+  display: flex;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cases li > a:first-child,
 .highlight a {
+  flex: 1;
   display: flex;
   gap: 12px;
   justify-content: space-between;
   padding-block: 11px;
-  border-bottom: 1px solid var(--line);
   font-weight: 650;
   line-height: 1.5;
 }
 
-.cases a::after,
+.highlight a {
+  border-bottom: 1px solid var(--line);
+}
+
+/* 사례 하나만 받는 PDF */
+.cases li > a:last-child {
+  flex: none;
+  padding-block: 11px;
+  color: var(--accent);
+  font-size: var(--text-meta);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.cases li > a:first-child::after,
 .highlight a::after {
   content: "→" / "";
   color: var(--accent);
@@ -63,7 +83,7 @@
   color: var(--accent);
 }
 
-.cases a:hover::after,
+.cases li > a:first-child:hover::after,
 .highlight a:hover::after {
   transform: translateX(5px);
 }

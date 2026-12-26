@@ -116,6 +116,22 @@
   line-height: 1.3;
 }
 
+.title h2 {
+  margin-block: 10px 26px;
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.title h2 + p {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+.title h2 + p b {
+  color: var(--ink);
+}
+
 .contact {
   display: grid;
   grid-template-columns: 365px 1fr 1.1fr;
