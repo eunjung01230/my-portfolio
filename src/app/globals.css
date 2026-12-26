@@ -28,11 +28,34 @@
   --sky: #c8dfff;
   --paper-1: #c1dbff;
   --paper-2: #86b1ff;
+  /* 배치. 좌우 여백은 창 너비에 비례해, 창이 좁아져도 글과 여백의 비율이 유지된다.
+     넓은 창에서는 너비가 천천히 늘다가 1520px 에서 멈춘다. */
+  --container: min(640px + 45vw, 1520px);
+  --gutter: max(20px, 4vw);
+  --header: 72px;
+  --space-section: clamp(68px, 7vw, 104px);
+  --space-block: clamp(48px, 5vw, 76px);
+  --space-title: clamp(24px, 2.4vw, 34px);
+  /* 글자: 섹션 제목 > 프로젝트명 > 본문 > 보조 글 > 기간·기술 */
+  --text-title: clamp(1.875rem, 3.3vw, 3rem);
+  --text-body: 1.0625rem;
+  --text-small: 1rem;
+  --text-meta: 0.9375rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --font-sans: var(--font-pretendard), Pretendard, -apple-system,
     BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Fallback",
     "Noto Fallback", "Malgun Gothic", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+@media (min-width: 901px) {
+  :root {
+    --gutter: 6vw;
+    --header: clamp(60px, 4.7vw, 72px);
+    --text-body: 1.09375rem;
+    --text-small: 1.03125rem;
+    --text-meta: 0.96875rem;
+  }
 }
 
 @media screen {
@@ -62,7 +85,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: calc(var(--header) + 24px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -70,7 +93,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 400 1.0625rem/1.7 var(--font-sans);
+  font: 400 var(--text-body)/1.7 var(--font-sans);
   letter-spacing: -0.012em;
   word-break: keep-all;
   overflow-wrap: break-word;
@@ -132,20 +155,19 @@ svg {
 }
 
 .wrap {
-  width: min(1200px, 100% - 48px);
+  width: min(var(--container), 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 
 .section {
-  --gap: clamp(80px, 9vw, 136px);
-  padding-top: var(--gap);
+  padding-top: var(--space-section);
   /* 메뉴로 오면 위쪽 여백은 건너뛰고 제목부터 보여 준다. */
-  scroll-margin-top: calc(16px - var(--gap));
+  scroll-margin-top: calc(16px - var(--space-section));
 }
 
 .section-title {
-  margin-bottom: clamp(26px, 3vw, 44px);
-  font-size: clamp(1.875rem, 3.7vw, 3.25rem);
+  margin-bottom: var(--space-title);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 1.22;
   letter-spacing: -0.06em;
@@ -181,7 +203,7 @@ svg {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 18px;
-  font-size: 0.9375rem;
+  font-size: var(--text-meta);
   font-weight: 650;
 }
 
@@ -254,7 +276,7 @@ svg {
 .site-header .wrap {
   display: flex;
   align-items: center;
-  height: 72px;
+  height: var(--header);
 }
 
 .site-title {
@@ -356,20 +378,22 @@ svg {
 
 /* 맨 아래: 블로그와 같은 그림으로 끝난다 */
 .site-footer {
-  min-height: clamp(500px, 62vw, 1040px);
-  margin-top: clamp(80px, 9vw, 140px);
-  --art: url("../images/brand/brand-day.webp");
-  background: var(--art) 50% 100% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(transparent, #000 9%);
-  mask-image: linear-gradient(transparent, #000 9%);
+  /* 머리말을 뺀 한 화면에 연락처와 그림이 함께 들어온다. 창이 아주 낮거나 좁으면 그림이 잘리지 않을 만큼 높이를 지킨다. */
+  min-height: max(500px, min(45vw, 100svh), min(52vw, 100svh - var(--header)));
+  margin-top: var(--space-block);
+  /* 원본 그림의 가운데 바다를 넓힌 가로 그림(2.05:1) */
+  --art: url("../images/brand/brand-wide-day.webp");
+  background: var(--art) 40% 40% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(transparent, #000 6%);
+  mask-image: linear-gradient(transparent, #000 6%);
 }
 
 .site-footer .wrap {
-  padding-top: clamp(56px, 7vw, 110px);
+  padding-top: clamp(44px, 7svh, 84px);
 }
 
 .site-footer h2 {
-  font-size: clamp(1.75rem, 3.7vw, 3.25rem);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.06em;
@@ -396,7 +420,7 @@ svg {
 
 @media screen {
   :root[data-theme="dark"] .site-footer {
-    --art: url("../images/brand/brand-night.webp");
+    --art: url("../images/brand/brand-wide-night.webp");
   }
 }
 
@@ -407,21 +431,13 @@ svg {
 }
 
 @media (max-width: 900px) {
-  .wrap {
-    width: calc(100% - 40px);
-  }
-
   .wide-only {
     display: none;
   }
 
   .site-footer {
     --art: url("../images/brand/brand-day-m.webp");
-    min-height: 620px;
-    background:
-      linear-gradient(var(--bg), transparent) 0 calc(100% - 300px) / 100% 121px
-        no-repeat,
-      var(--art) 0 100% / auto 420px no-repeat;
+    min-height: max(420px, 66vw);
   }
 }
 
@@ -429,6 +445,14 @@ svg {
 @media (max-width: 600px) {
   .view-switch {
     display: none;
+  }
+
+  .site-footer {
+    min-height: 620px;
+    background:
+      linear-gradient(var(--bg), transparent) 0 calc(100% - 300px) / 100% 121px
+        no-repeat,
+      var(--art) 0 100% / auto 420px no-repeat;
   }
 }
 

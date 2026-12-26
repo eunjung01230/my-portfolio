@@ -188,7 +188,7 @@
   }
 
   .track {
-    top: 72px;
+    top: var(--header);
   }
 
   .stop {

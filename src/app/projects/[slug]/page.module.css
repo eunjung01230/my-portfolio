@@ -73,12 +73,12 @@
 
 /* 사례 */
 .case {
-  padding-top: clamp(80px, 9vw, 136px);
+  padding-top: var(--space-section);
 }
 
 .case > h2 {
   max-width: 20em;
-  font-size: clamp(1.75rem, 3.6vw, 3.125rem);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: -0.06em;
@@ -263,7 +263,7 @@
 
 .next {
   display: block;
-  margin-top: clamp(80px, 9vw, 136px);
+  margin-top: var(--space-section);
   padding: clamp(28px, 4vw, 52px);
   border-radius: 26px;
   background: var(--sky);

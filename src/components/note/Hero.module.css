@@ -2,7 +2,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: min(calc(100svh - 72px), 900px);
+  min-height: min(calc(100svh - var(--header)), 900px);
   overflow: clip;
 }
 
@@ -38,7 +38,7 @@
   max-width: 25em;
   margin-top: 18px;
   color: var(--text-2);
-  font-size: clamp(1.0625rem, 1.35vw, 1.1875rem);
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
   text-wrap: balance;
 }
 

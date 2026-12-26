@@ -89,7 +89,7 @@
 
 .condition {
   margin-top: 10px;
-  font-size: 0.9375rem;
+  font-size: var(--text-meta);
   line-height: 1.55;
 }
 
@@ -150,7 +150,7 @@
   .cards {
     grid-auto-rows: 1fr;
     gap: clamp(12px, 2vh, 18px);
-    min-height: min(100svh - 226px, 618px);
+    min-height: min(100svh - var(--header) - 154px, 560px);
   }
 
   .cards a {
