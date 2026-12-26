@@ -26,14 +26,14 @@ export const profile = {
   facts: [
     { label: "학력", text: "을지대학교 의료IT학과", note: "2027.02 졸업 예정" },
     {
-      label: "주력 기술",
-      text: "Java · Spring Boot · React · TypeScript · MySQL",
-      note: "",
-    },
-    {
       label: "교육",
       text: "을지대 × 원티드 포텐업",
       note: "2026.08 ~ 2027.02",
+    },
+    {
+      label: "주력 기술",
+      text: "Java · Spring Boot · React · TypeScript · MySQL",
+      note: "",
     },
     { label: "관심 분야", text: "금융 IT · 업무 시스템 · B2B SaaS", note: "" },
   ],

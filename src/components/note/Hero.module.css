@@ -2,8 +2,7 @@
 .hero {
   position: relative;
   isolation: isolate;
-  /* 아래의 기본 정보 두 줄까지 첫 화면에 들어온다. */
-  min-height: min(calc(100svh - var(--header) - 106px), 900px);
+  min-height: min(calc(100svh - var(--header)), 900px);
   overflow: clip;
 }
 
@@ -272,7 +271,7 @@
 
   .picture {
     /* 노트 그림의 윗선이 버튼 아래에 오는 만큼 내린다. */
-    --sink: clamp(0px, (1024px - 100svh) * 0.48, 210px);
+    --sink: clamp(0px, (840px - 100svh) * 0.48, 160px);
     bottom: calc(-1 * var(--sink));
     height: calc(100% + var(--sink));
     /* 내려간 만큼 일찍 옅어져 그림이 기본 정보 앞에서 잘려 보이지 않는다. */

@@ -9,7 +9,7 @@ export default function Profile() {
         <div key={label}>
           <dt>{label}</dt>
           <dd>
-            <span>{text}</span> {note && <small>{note}</small>}
+            <span>{text.replaceAll(" ·", "\u00a0·")}</span> {note && <small>{note}</small>}
           </dd>
         </div>
       ))}

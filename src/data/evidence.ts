@@ -246,6 +246,7 @@ export const stack: { title: string; items: Tech[] }[] = [
             text: "소셜 로그인과 세션, 러닝 진행 화면 구현",
             source: { pr: "tanchunrun#92" },
           },
+          { slug: "cuppick", text: "시작 화면과 둘러보기 화면 구현" },
         ],
       },
       {
@@ -349,6 +350,8 @@ export const stack: { title: string; items: Tech[] }[] = [
             text: "개인 프로젝트를 첫 구현 직후부터 배포하며 개발",
             source: { post: "nospo/00-overview/" },
           },
+          { slug: "tanchunrun", text: "팀 프로젝트를 웹 서비스로 배포" },
+          { slug: "cuppick", text: "개인 프로젝트를 웹 서비스로 배포" },
         ],
       },
     ],
