@@ -1,0 +1,37 @@
+.posts {
+  margin-top: 14px;
+}
+
+.posts summary {
+  width: fit-content;
+  padding-block: 10px;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.posts li {
+  display: flex;
+  gap: 4px 18px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.posts a {
+  flex: 1 1 16em;
+}
+
+.posts a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.posts time {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}

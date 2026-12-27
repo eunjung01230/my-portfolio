@@ -13,7 +13,7 @@ const target = path.join(root, "src/fonts/pretendard-subset.woff2");
 const files = await readdir(path.join(root, "src"), { recursive: true });
 const texts = await Promise.all(
   files
-    .filter((file) => /\.(tsx?|css)$/.test(file))
+    .filter((file) => /\.(tsx?|css|json)$/.test(file))
     .map((file) => readFile(path.join(root, "src", file), "utf8")),
 );
 const ascii = String.fromCharCode(...Array.from({ length: 95 }, (_, i) => i + 32));

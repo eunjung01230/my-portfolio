@@ -2,6 +2,7 @@ import type { Metadata, ResolvingMetadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import BlogPosts from "@/components/BlogPosts";
 import Facts from "@/components/Facts";
 import LockLab from "@/components/labs/LockLab";
 import TransferLab from "@/components/labs/TransferLab";
@@ -238,6 +239,10 @@ export default async function ProjectPage({ params }: Props) {
             </p>
           </section>
         ))}
+
+        <div className="wrap">
+          <BlogPosts slug={slug} name={project.name} />
+        </div>
 
         {next && (
           <Link className={`wrap ${styles.next}`} href={`/projects/${next.slug}/`}>

@@ -23,6 +23,8 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 | `src/images/` | 프로젝트 화면(WebP)과 `brand/` 그림 |
 | `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630). 프로젝트마다 다르게 하려면 `projects.ts`의 `shareImage`에 적습니다 |
 
+프로젝트마다 보이는 **블로그 글 목록**은 직접 적지 않습니다. `npm run build` 앞에 `scripts/sync-blog.mjs`가 블로그의 `portfolio.json`을 받아 `src/data/blog-posts.json`에 저장합니다. 받지 못하면 저장된 목록을 씁니다. 매일 오전 6시쯤 자동으로 다시 배포되므로, 블로그에 올린 글은 늦어도 다음 날 보입니다. 바로 반영하려면 GitHub Actions에서 Deploy를 직접 실행합니다.
+
 글꼴은 화면에 쓰인 글자만 담아 `npm run dev`와 `npm run build` 앞에 자동으로 만듭니다. 개발 중에 새로 쓴 글자가 다른 글꼴로 보이면 `npm run font`를 실행합니다.
 
 비워 둔 항목은 화면에 나오지 않습니다. 프로젝트에 `detail`을 채우면 `/projects/<slug>/` 상세 페이지가 생깁니다.

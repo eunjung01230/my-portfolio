@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BlogPosts from "@/components/BlogPosts";
 import Facts from "@/components/Facts";
 import AiPractice from "@/components/note/AiPractice";
 import Hero from "@/components/note/Hero";
@@ -70,6 +71,7 @@ export default function NotePage() {
                   ))}
                 </ul>
                 <Links project={project} />
+                <BlogPosts slug={project.slug} name={project.name} />
               </div>
             </article>
           ))}
@@ -88,6 +90,7 @@ export default function NotePage() {
                   )}
                 </p>
                 <Links project={project} />
+                <BlogPosts slug={project.slug} name={project.name} />
               </article>
             ))}
           </div>

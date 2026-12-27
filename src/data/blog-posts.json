@@ -1,0 +1,326 @@
+[
+  {
+    "project": "tanchunrun",
+    "title": "탄천런 프로젝트 소개 및 전체 흐름",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/00-overview/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "cuppick",
+    "title": "컵픽 — 오늘 커피는 어디서 마실까?",
+    "url": "https://eunjung01230.github.io/my-blog/projects/cuppick/00-overview/",
+    "date": "2026.09.26"
+  },
+  {
+    "project": "nospo",
+    "title": "노스포 — 하루 안에 스포일러 없는 감상 공간을 만들려면?",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nospo/00-overview/",
+    "date": "2026.09.29"
+  },
+  {
+    "project": "food-calculator",
+    "title": "충돌을 풀었는데 왜 실행이 안 될까? — 네 명이 한 파일을 고친 날",
+    "url": "https://eunjung01230.github.io/my-blog/projects/food-calculator/00-merge-conflict/",
+    "date": "2026.09.30"
+  },
+  {
+    "project": "studyroom",
+    "title": "스터디룸 — 하루 안에 예약을 만들려면 무엇부터 정해야 할까?",
+    "url": "https://eunjung01230.github.io/my-blog/projects/studyroom/00-overview/",
+    "date": "2026.10.20"
+  },
+  {
+    "project": "nolibang",
+    "title": "놀이방 — 취미 LMS 소개와 내가 맡은 일",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/00-overview/",
+    "date": "2026.11.12"
+  },
+  {
+    "project": "boothub",
+    "title": "부트허브 — 하루 안에 만들기 위해 무엇을 미뤘을까?",
+    "url": "https://eunjung01230.github.io/my-blog/projects/boothub/00-overview/",
+    "date": "2026.11.19"
+  },
+  {
+    "project": "chagok",
+    "title": "차곡 — 정비소 예약 CRM 소개와 내가 맡은 일",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/00-overview/",
+    "date": "2026.12.09"
+  },
+  {
+    "project": "chagok",
+    "title": "정비소끼리 데이터가 섞이면? — 첫 DB 스키마와 복합 외래 키",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/10-first-schema/",
+    "date": "2026.11.23"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "기획과 디자인",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/01-planning-design/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "cuppick",
+    "title": "스탬프 10개면 쿠폰 한 장일까? — 브랜드마다 다른 규칙을 데이터로 옮기기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/cuppick/01-brand-rules/",
+    "date": "2026.09.27"
+  },
+  {
+    "project": "nospo",
+    "title": "글을 가리면 스포일러가 막힐까? — 화면이 아니라 조회에서 막기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nospo/01-progress-rule/",
+    "date": "2026.09.29"
+  },
+  {
+    "project": "studyroom",
+    "title": "시간이 겹친다는 것을 어떻게 판단할까? — 타임슬롯 검사",
+    "url": "https://eunjung01230.github.io/my-blog/projects/studyroom/01-time-overlap/",
+    "date": "2026.10.20"
+  },
+  {
+    "project": "nolibang",
+    "title": "마지막 한 자리에 두 명이 신청하면? — 수강 신청과 잠금 순서",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/01-enrollment-lock/",
+    "date": "2026.11.09"
+  },
+  {
+    "project": "boothub",
+    "title": "비밀번호를 관리자가 정해 줘도 될까? — 계정 발급과 세션 끊기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/boothub/01-account-issue/",
+    "date": "2026.11.19"
+  },
+  {
+    "project": "chagok",
+    "title": "정비할 때가 됐다는 건 누가 정할까? — 주기 규칙과 경계값",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/01-cycle-rule/",
+    "date": "2026.11.26"
+  },
+  {
+    "project": "chagok",
+    "title": "두 요구가 부딪치면 무엇을 따를까? — 모순된 정책에서 하나를 고른 근거",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/19-conflicting-requirements/",
+    "date": "2026.12.07"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "Figma에서 Claude Design으로 디자인 전달하기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/02-figma-claude-design/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "cuppick",
+    "title": "이메일이 같으면 같은 사람일까? — 소셜 로그인과 사용자 나누기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/cuppick/02-account-identity/",
+    "date": "2026.09.28"
+  },
+  {
+    "project": "nospo",
+    "title": "AI가 답하지 못하면 글쓰기를 막아야 할까? — 보조 검토의 자리 정하기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nospo/02-ai-screening/",
+    "date": "2026.09.30"
+  },
+  {
+    "project": "studyroom",
+    "title": "DB 접속 정보는 어디에 둬야 할까? — 연결 코드가 네 번 바뀐 이유",
+    "url": "https://eunjung01230.github.io/my-blog/projects/studyroom/02-jdbc-config/",
+    "date": "2026.10.21"
+  },
+  {
+    "project": "nolibang",
+    "title": "영상을 중간부터 보려면 무엇이 필요할까? — Range 요청과 진도",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/02-video-range-progress/",
+    "date": "2026.11.11"
+  },
+  {
+    "project": "boothub",
+    "title": "메뉴를 숨기면 못 들어올까? — 주소를 직접 입력하는 사람 막기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/boothub/02-access-control/",
+    "date": "2026.11.20"
+  },
+  {
+    "project": "chagok",
+    "title": "서버 응답을 해석하는 곳은 왜 하나여야 할까? — 공통 client와 늦게 온 401",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/02-api-client-401/",
+    "date": "2026.12.03"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "4인 팀 협업 과정",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/03-team-collaboration/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "nospo",
+    "title": "검색 결과의 첫 번째를 믿어도 될까? — 외부 API로 포스터 찾기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nospo/03-artwork-api/",
+    "date": "2026.09.30"
+  },
+  {
+    "project": "nolibang",
+    "title": "쿼리가 적은데 왜 3초나 걸릴까? — 반복 조회와 DB 왕복",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/03-db-round-trip/",
+    "date": "2026.11.11"
+  },
+  {
+    "project": "boothub",
+    "title": "순환이 0개라는 말을 믿어도 될까? — 도메인 경계 측정과 ArchUnit",
+    "url": "https://eunjung01230.github.io/my-blog/projects/boothub/03-domain-boundary/",
+    "date": "2026.11.20"
+  },
+  {
+    "project": "chagok",
+    "title": "Mock에서는 되는데 실서버에서도 될까? — 저장 전 미리보기와 계약 맞추기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/03-preview-and-mock/",
+    "date": "2026.11.28"
+  },
+  {
+    "project": "nolibang",
+    "title": "입력 화면에서 브라우저는 어디까지 맡아야 할까? — 과제 제출과 작품 등록",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/06-form-screens/",
+    "date": "2026.11.11"
+  },
+  {
+    "project": "chagok",
+    "title": "디자인대로 만들었는데 왜 다시 고쳤을까? — 화면을 써 보며 바꾼 것들",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/14-ux-redesign/",
+    "date": "2026.12.02"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "Git / GitHub 협업 과정",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/04-git-github-workflow/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "nolibang",
+    "title": "다 만들었다는 건 어떻게 확인할까? — 체크리스트로 찾은 버그들",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/04-checklist-bugs/",
+    "date": "2026.11.12"
+  },
+  {
+    "project": "chagok",
+    "title": "내용이 같은데 왜 22개 파일이 충돌했을까? — Squash 머지와 PR 검사",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/04-squash-and-pr-check/",
+    "date": "2026.11.30"
+  },
+  {
+    "project": "chagok",
+    "title": "AI에게 규칙을 많이 주면 더 안전할까? — 작업 등급, 명령 차단, 규칙 줄이기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/16-ai-work-rules/",
+    "date": "2026.12.03"
+  },
+  {
+    "project": "chagok",
+    "title": "다섯 번 틀리면 잠그면 끝일까? — 로그인 시도 제한과 '같은 아이디'의 기준",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/12-login-attempt-limit/",
+    "date": "2026.12.03"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "데이터베이스와 데이터 연동",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/05-database-data-integration/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "nolibang",
+    "title": "할 수 있다가 아니라 막는 것을 보여 주기 — Playwright로 만든 시연",
+    "url": "https://eunjung01230.github.io/my-blog/projects/nolibang/05-live-demo/",
+    "date": "2026.11.13"
+  },
+  {
+    "project": "chagok",
+    "title": "취소율 0%와 \"모름\"은 같을까? — 기록으로만 계산하는 운영 분석",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/05-report-metrics/",
+    "date": "2026.12.05"
+  },
+  {
+    "project": "chagok",
+    "title": "공공기관 서버라면 믿어도 될까? — 주소·사업자·차종 데이터를 붙이며 정한 것",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/13-public-data-api/",
+    "date": "2026.12.03"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "Vercel 배포 환경",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/06-vercel-deployment/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "chagok",
+    "title": "마이그레이션 버전, 왜 계속 늘릴까? — 세 개를 V8 하나로 합친 과정",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/06-flyway-v8/",
+    "date": "2026.12.04"
+  },
+  {
+    "project": "chagok",
+    "title": "마이그레이션이 실패하면 서버는 왜 안 켜질까? — V11 실패와 복구 순서",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/20-flyway-failure-recovery/",
+    "date": "2026.12.08"
+  },
+  {
+    "project": "chagok",
+    "title": "재고가 5개면 5로 고치면 될까? — 안 하기로 한 재고관리를 열면서 그은 선",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/15-inventory-scope/",
+    "date": "2026.12.05"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "지도 API와 소셜 로그인 API 연동",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/07-map-social-api/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "chagok",
+    "title": "예약 하나가 세 칸을 차지하면? — 시간 겹침과 반열린 구간",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/07-reservation-slots/",
+    "date": "2026.12.07"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "키보드로는 왜 러닝을 끝낼 수 없었을까? — 밀어서 종료 버튼 고치기",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/10-keyboard-finish/",
+    "date": "2026.09.17"
+  },
+  {
+    "project": "chagok",
+    "title": "담당자만 바꿨는데 왜 운영시간 저장이 실패할까? — 잠금 순서와 교착 상태",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/11-lock-order-deadlock/",
+    "date": "2026.12.08"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "Claude Code / Claude Design을 활용하며 겪은 시행착오",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/08-claude-workflow/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "chagok",
+    "title": "점수는 올랐는데 왜 한 지표는 나빠졌을까? — 프론트 성능 개선 기록",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/08-frontend-performance/",
+    "date": "2026.12.08"
+  },
+  {
+    "project": "chagok",
+    "title": "사장님의 하루에서 무엇이 먼저일까? — 만들고 고친 순서, 뒤로 넘긴 것",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/18-user-flow-priority/",
+    "date": "2026.12.08"
+  },
+  {
+    "project": "chagok",
+    "title": "기능을 멈춘 뒤에는 무엇을 확인할까? — 최종 통합 검증과 넘긴 것들",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/17-final-verification/",
+    "date": "2026.12.08"
+  },
+  {
+    "project": "tanchunrun",
+    "title": "프로젝트 최종 회고",
+    "url": "https://eunjung01230.github.io/my-blog/projects/tanchunrun/09-final-retrospective/",
+    "date": "2026.09.21"
+  },
+  {
+    "project": "chagok",
+    "title": "PR 396개를 올리며 무엇을 배웠을까? — 차곡 회고",
+    "url": "https://eunjung01230.github.io/my-blog/projects/chagok/09-retrospective/",
+    "date": "2026.12.09"
+  }
+]

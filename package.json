@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "font": "node scripts/subset-font.mjs",
+    "blog": "node scripts/sync-blog.mjs",
     "predev": "npm run font",
     "dev": "next dev",
-    "prebuild": "npm run font",
+    "prebuild": "npm run blog && npm run font",
     "build": "next build",
     "postbuild": "node scripts/make-pdf.mjs",
     "start": "next start",

@@ -98,7 +98,7 @@
 /* 소개가 두 줄인 프로젝트가 있어도 세 칸의 같은 항목이 같은 높이에 온다. */
 .others article {
   display: grid;
-  grid-row: span 6;
+  grid-row: span 7;
   grid-template-rows: subgrid;
 }
 

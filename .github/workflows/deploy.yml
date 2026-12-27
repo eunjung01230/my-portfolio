@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # 매일 오전 6시 17분(한국 시간)에 다시 빌드해 블로그에 새로 올린 프로젝트 글을 가져온다.
+  schedule:
+    - cron: "17 21 * * *"
 
 permissions:
   contents: read
