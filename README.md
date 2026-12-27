@@ -18,7 +18,8 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 | `src/data/profile.ts` | 이름, 지원 직군, 첫 문장, 학력·교육 등 기본 정보, 일하는 순서, 경력기술서 |
 | `src/data/evidence.ts` | 핵심 역량, 기술 스택, AI 협업과 각각의 근거 링크. 사례는 `projects.ts`의 번호로, PR은 `chagok-backend#318`처럼 짧게 적습니다. 새 저장소는 `src/lib/links.ts`에 더합니다 |
 | `src/data/projects.ts` | 프로젝트 목록, 맡은 역할과 담당 범위, 문제해결. `label`은 한 줄 이름, `tint`는 화면 뒤 바탕색, `screens`는 실제 화면 |
-| `src/data/metrics.ts` | 노트 화면의 "개선 결과" 네 개. 숫자는 `projects.ts`의 사례와 같아야 합니다 |
+| `src/data/metrics.ts` | 노트 화면의 "개선 결과"와 브리프 화면의 성과 네 개. 숫자는 `projects.ts`의 사례와 같아야 합니다 |
+| `src/data/brief.ts` | 브리프 화면에만 쓰는 짧은 문구, 폴더 색과 아이콘. 프로젝트를 더하면 `folders`에도 하나 더합니다 |
 | `src/data/slides.ts` | PDF 장표에만 쓰는 Before/After 그림, 코드, 시스템 구조. 나머지 글과 숫자는 위 파일에서 가져옵니다 |
 | `src/images/` | 프로젝트 화면(WebP)과 `brand/` 그림 |
 | `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630). 프로젝트마다 다르게 하려면 `projects.ts`의 `shareImage`에 적습니다 |
@@ -33,12 +34,15 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 
 | 주소 | 화면 |
 |---|---|
-| `/` | 노트. 첫 화면에서 프로젝트를 고르고 아래로 읽습니다 |
+| `/` | 브리프. 핵심 성과와 프로젝트를 30초 안에 훑습니다 |
+| `/note/` | 노트. 첫 화면에서 프로젝트를 고르고 아래로 읽습니다 |
 | `/flight/` | 비행. 종이비행기를 끌거나 화살표 키로 프로젝트를 오갑니다. 하늘색은 `src/components/flight/skies.ts`에 있습니다 |
 | `/projects/<slug>/` | 상세. 문제해결 사례는 `#case-1`처럼 바로 열 수 있습니다 |
 | `/slides/<이름>/` | PDF로 인쇄하는 장표(`portfolio`, `chagok`, 사례 하나는 `chagok-1`). 사이트에서 연결하지 않습니다 |
 
-두 화면은 같은 데이터를 쓰므로 내용은 한 번만 고치면 됩니다. 다크 모드 설정은 블로그와 함께 씁니다.
+세 화면은 같은 데이터를 쓰므로 내용은 한 번만 고치면 됩니다. 다크 모드 설정은 블로그와 함께 씁니다.
+
+노트가 첫 화면이던 때 공유된 `/#results`, `/#chagok` 같은 주소는 `/note/#results`로 넘어갑니다. 브리프의 앵커는 `brief-`로 시작해 옛 주소와 겹치지 않습니다.
 
 ## PDF
 

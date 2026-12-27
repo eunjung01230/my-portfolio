@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { profile } from "@/data/profile";
+import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
@@ -52,6 +53,31 @@ const themeScript = `(function () {
   document.documentElement.dataset.theme = theme;
 })();`;
 
+// 노트가 첫 화면이던 때 공유된 /#results 같은 주소를 /note/ 로 보낸다.
+// 브리프의 앵커는 brief- 로 시작해 옛 주소와 겹치지 않는다.
+const noteAnchors = [
+  "about",
+  "results",
+  "projects",
+  "how",
+  "skills",
+  "stack",
+  "ai",
+  "resume",
+  ...projects.map((project) => project.slug),
+];
+const oldAnchorScript = `(function () {
+  var home = ${JSON.stringify(new URL(siteUrl).pathname)};
+  var anchors = ${JSON.stringify(noteAnchors)};
+  function move() {
+    if (location.pathname === home && anchors.indexOf(location.hash.slice(1)) >= 0) {
+      location.replace(home + 'note/' + location.search + location.hash);
+    }
+  }
+  move();
+  addEventListener('hashchange', move);
+})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -63,7 +89,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: themeScript + oldAnchorScript }}
+        />
       </head>
       <body>
         <a className="skip-link" href="#main">

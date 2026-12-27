@@ -1,0 +1,553 @@
+.projects {
+  /* 메뉴로 오면 첫 줄 폴더에서 문서가 올라올 자리까지 보여 준다. */
+  scroll-margin-top: calc(clamp(80px, 9vw, 130px) + 12px - var(--header));
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.heading h2,
+.show {
+  transition: opacity 0.15s;
+}
+
+.show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-block: 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.show:hover {
+  color: var(--brief-point);
+}
+
+.show svg {
+  width: 17px;
+  transition: transform 0.2s;
+}
+
+.show[aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+
+/* 올라온 문서가 제목과 겹치는 동안 제목을 잠시 비운다. */
+.projects:has(.folder:first-child[data-open="true"]) h2,
+.projects:has(.folder:nth-child(3)[data-open="true"]) .show {
+  opacity: 0;
+}
+
+/* 아랫줄 폴더에서 올라온 문서가 덮는 폴더는 글자가 반쯤 잘려 보이지 않게 흐린다. */
+.face > * {
+  transition: opacity 0.15s;
+}
+
+.folder:has(+ .folder + .folder + .folder[data-open="true"]) .face > * {
+  opacity: 0.15;
+}
+
+.folders {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px clamp(17px, 1.8vw, 28px);
+  isolation: isolate;
+}
+
+/* 움직이는 것은 안쪽의 문서와 앞면뿐이다. 폴더 자리는 그대로라 포인터가 들락거리지 않는다. */
+.folder {
+  --lift: 42cqw;
+  --side: 25cqw;
+  --spread: 28cqw;
+  --tilt: 12deg;
+  --folder-ease: cubic-bezier(0.2, 0.78, 0.25, 1);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding-top: 38px;
+  container-type: inline-size;
+  outline-offset: 6px;
+  color: #101116;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.folder[hidden] {
+  display: none;
+}
+
+.folder[data-open="true"] {
+  z-index: 5;
+}
+
+/* 뒷면과 탭 */
+.folder::before,
+.folder::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  background: var(--back);
+}
+
+.folder::before {
+  inset: 21px 0 4px;
+  border-radius: 17px;
+}
+
+.folder::after {
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 35px;
+  border-top-left-radius: 18px;
+  clip-path: polygon(0 0, 83% 0, 100% 100%, 0 100%);
+}
+
+.face {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 185px;
+  padding: clamp(21px, 2vw, 30px);
+  overflow: hidden;
+  border-radius: 19px;
+  background: var(--cover);
+  transform-origin: 50% 100%;
+  transition:
+    transform 0.37s var(--folder-ease),
+    box-shadow 0.35s;
+}
+
+.folder[data-open="true"] .face {
+  box-shadow: 0 7px 16px rgb(11 28 53 / 0.07);
+  transform: perspective(950px) rotateX(-13deg) translateY(3px);
+}
+
+.kind {
+  color: rgb(37 41 50 / 0.81);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.folder[data-tapped="true"] .kind {
+  font-size: 0;
+}
+
+.folder[data-tapped="true"] .kind::after {
+  content: "다시 탭해 상세 보기";
+  font-size: 0.8rem;
+  letter-spacing: -0.03em;
+}
+
+.face strong {
+  margin: 4px 0 24px;
+  font-size: clamp(1.6rem, 2.15vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+}
+
+.text {
+  margin-top: auto;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.icon {
+  position: absolute;
+  top: 10%;
+  right: 5%;
+  width: 29%;
+  transform: rotate(9deg);
+  transition:
+    transform 0.25s,
+    opacity 0.15s;
+}
+
+.folder[data-open="true"] .icon {
+  transform: rotate(2deg) scale(1.04);
+}
+
+/* 문서 세 장. 크기는 폴더 너비(cqw)에 비례한다. */
+.pages {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.doc {
+  position: absolute;
+  top: 23px;
+  left: 15%;
+  display: block;
+  width: 70%;
+  height: min(43cqw, 100% - 30px);
+  padding: 2.65cqw;
+  overflow: hidden;
+  border-radius: 2.5cqw;
+  background: #f5f7fb;
+  box-shadow:
+    0 0 0 1px rgb(11 36 66 / 0.07),
+    0 2px 5px rgb(7 30 57 / 0.08);
+  color: #1b2433;
+  font-size: 2.55cqw;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+  backface-visibility: hidden;
+  transition:
+    transform 0.36s var(--folder-ease),
+    box-shadow 0.32s;
+}
+
+.left {
+  transform: translateX(-8cqw);
+}
+
+.right {
+  text-align: right;
+  transform: translateX(8cqw);
+}
+
+.center {
+  top: 29px;
+  left: 10.5%;
+  width: 79%;
+  height: min(49cqw, 100% - 36px);
+  padding: 0;
+  background: #ffffff;
+  transition-delay: 20ms;
+}
+
+/* 접혀 있을 때는 빈 종이만 보인다. */
+.doc > * {
+  opacity: 0;
+  transition: opacity 0.11s;
+}
+
+.folder[data-open="true"] .doc > * {
+  opacity: 1;
+  transition-delay: 0.11s;
+}
+
+.folder[data-open="true"] .doc {
+  background: #ffffff;
+  box-shadow:
+    0 0 0 1px rgb(14 28 52 / 0.06),
+    0 2px 8px rgb(20 34 50 / 0.05),
+    0 12px 28px rgb(16 28 55 / 0.13);
+  transition-duration: 0.46s;
+}
+
+.folder[data-open="true"] .center {
+  transform: translateY(calc(-1 * var(--lift)));
+  transition-delay: 0s;
+}
+
+.folder[data-open="true"] .left {
+  transform: translate(calc(-1 * var(--spread)), calc(-1 * var(--side)))
+    rotate(calc(-1 * var(--tilt)));
+  transition-delay: 52ms;
+}
+
+.folder[data-open="true"] .right {
+  transform: translate(var(--spread), calc(-1 * var(--side)))
+    rotate(var(--tilt));
+  transition-delay: 80ms;
+}
+
+.folio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2cqw;
+  padding-bottom: 1.7cqw;
+  border-bottom: 1px solid #dfe3ec;
+  color: #566072;
+  font-size: 2.3cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.folio i {
+  font-size: 2cqw;
+  font-style: normal;
+  letter-spacing: 0.09em;
+}
+
+.right .folio {
+  justify-content: flex-end;
+}
+
+.center .folio {
+  height: 7.2cqw;
+  margin: 0;
+  padding: 2.55cqw 3cqw 2cqw;
+  font-size: 2.55cqw;
+}
+
+.doc b,
+.key,
+.memo {
+  display: block;
+}
+
+.left b,
+.right b {
+  font-size: 3.05cqw;
+  letter-spacing: -0.05em;
+}
+
+.key {
+  margin: 1.8cqw 0 1.7cqw;
+  padding: 0.5cqw 1.4cqw 0.5cqw 1.2cqw;
+  border-left: 1.25cqw solid var(--back);
+  color: #181e2b;
+  font-size: 3.55cqw;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+}
+
+.memo {
+  font-size: 2.25cqw;
+}
+
+.steps {
+  display: grid;
+  gap: 1.25cqw;
+  margin-top: 2cqw;
+}
+
+.steps span {
+  padding: 0.65cqw 1.5cqw;
+  border-radius: 0.8cqw;
+  background: var(--cover);
+  font-weight: 700;
+}
+
+/* 아래쪽의 글줄 무늬 */
+.left::after,
+.right::after {
+  content: "";
+  display: block;
+  width: 78%;
+  height: 7cqw;
+  margin-top: 1.6cqw;
+  background: repeating-linear-gradient(
+    #eaeef3 0 1cqw,
+    transparent 1cqw 2.4cqw
+  );
+}
+
+.center > img {
+  width: 100%;
+}
+
+.phone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7%;
+  height: calc(100% - 7.2cqw);
+  background: linear-gradient(125deg, #ffffff 25%, var(--cover) 145%);
+  font-size: 2.8cqw;
+}
+
+.phone > span {
+  width: 48%;
+}
+
+.phone b {
+  margin-bottom: 1cqw;
+  font-size: 5.7cqw;
+  letter-spacing: -0.05em;
+}
+
+.phone i {
+  display: block;
+  margin-top: 1cqw;
+  color: #596373;
+  font-size: 2.4cqw;
+  font-style: normal;
+}
+
+.phone img {
+  width: auto;
+  height: 94%;
+  border-radius: 2cqw;
+  box-shadow: 0 0 0 0.35cqw #171c2c;
+}
+
+@media (max-width: 1100px) {
+  .folder {
+    --spread: 23.5cqw;
+    --tilt: 10deg;
+  }
+
+  .face {
+    min-height: 164px;
+  }
+
+  .text {
+    font-size: 0.93rem;
+  }
+
+  .icon {
+    width: 26%;
+  }
+
+  .left b,
+  .right b {
+    font-size: 2.8cqw;
+  }
+
+  .key {
+    font-size: 3cqw;
+  }
+}
+
+@media (max-width: 930px) {
+  .folders {
+    gap: 16px;
+  }
+
+  .face {
+    padding: 19px 16px;
+  }
+
+  .kind {
+    font-size: 0.76rem;
+    letter-spacing: 0.045em;
+  }
+}
+
+@media (max-width: 795px) {
+  .projects {
+    scroll-margin-top: calc(clamp(78px, 22vw, 127px) + 12px - var(--header));
+  }
+
+  .heading {
+    margin-bottom: 23px;
+  }
+
+  .show {
+    gap: 5px;
+    font-size: 0.86rem;
+  }
+
+  /* 한 줄에 하나라 제목 줄과 겹치는 것은 첫 폴더뿐이다. */
+  .projects:has(.folder:first-child[data-open="true"]) .show {
+    opacity: 0;
+  }
+
+  .projects:has(.folder:nth-child(3)[data-open="true"]) .show {
+    opacity: 1;
+  }
+
+  .folders {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .folder:has(+ .folder + .folder + .folder[data-open="true"]) .face > * {
+    opacity: 1;
+  }
+
+  .folder:has(+ .folder[data-open="true"]) .face > * {
+    opacity: 0.15;
+  }
+
+  .folder {
+    --lift: min(41cqw, 148px);
+    --side: min(24cqw, 104px);
+    --spread: 18.7cqw;
+    --tilt: 9deg;
+  }
+
+  .face {
+    min-height: clamp(160px, 42cqw, 239px);
+    padding: 24px;
+  }
+
+  .face strong {
+    font-size: 1.8rem;
+  }
+
+  .text {
+    font-size: 1rem;
+  }
+
+  .icon {
+    top: 13%;
+    right: 6%;
+    width: min(30%, 115px);
+  }
+
+  .doc {
+    left: 17.5%;
+    width: 65%;
+    height: min(42cqw, 100% - 30px);
+    padding: 2.4cqw;
+  }
+
+  .left {
+    transform: translateX(-9cqw);
+  }
+
+  .right {
+    transform: translateX(9cqw);
+  }
+
+  .center {
+    left: 16.5%;
+    width: 67%;
+    height: min(48cqw, 100% - 36px);
+    padding: 0;
+  }
+
+  .left b,
+  .right b,
+  .memo,
+  .steps span {
+    font-size: 2.3cqw;
+  }
+
+  .key {
+    padding-left: 0.6cqw;
+    border-width: 0.6cqw;
+    font-size: 2.7cqw;
+  }
+
+  .steps span {
+    padding-right: 0.65cqw;
+  }
+}
+
+@media (max-width: 374px) {
+  .show {
+    font-size: 0.8rem;
+  }
+
+  .face {
+    padding: 21px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folder,
+  .folder * {
+    transition-delay: 0s !important;
+  }
+}

@@ -153,7 +153,7 @@ const stops: Stop[] = [
             <button type="button" className={styles.go} data-go={1}>
               차곡으로 출발
             </button>
-            <Link className="text-link" href="/">
+            <Link className="text-link" href="/note/">
               노트로 읽기
             </Link>
           </p>

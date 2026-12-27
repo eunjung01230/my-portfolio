@@ -87,7 +87,7 @@ export default async function ProjectPage({ params }: Props) {
       <main id="main">
         <div className={`wrap ${styles.cover}`}>
           <div>
-            <Link className="text-link" href={`/#${slug}`}>
+            <Link className="text-link" href={`/note/#${slug}`}>
               ← 다섯 프로젝트
             </Link>
             <h1>{project.name}</h1>

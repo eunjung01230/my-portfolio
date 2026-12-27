@@ -1,4 +1,4 @@
-// 노트 화면의 "개선 결과". 숫자는 projects.ts 의 사례와 같아야 한다.
+// 노트 화면의 "개선 결과"와 브리프 화면의 "Selected Results". 숫자는 projects.ts 의 사례와 같아야 한다.
 export type Metric = {
   id: "lock" | "trip" | "size" | "axe";
   /** 사례 위치: /projects/<slug>/#case-<n> */

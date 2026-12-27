@@ -1,0 +1,83 @@
+.header {
+  /* 접힌 메뉴는 이 머리말의 너비를 그대로 쓴다. */
+  --gutter: 0px;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  /* 노트, 비행과 같은 높이에 보기 전환을 놓고 남는 만큼 아래를 비운다. */
+  height: var(--header);
+  margin-bottom: calc(92px - var(--header));
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: auto;
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+}
+
+.logo svg {
+  width: 38px;
+}
+
+.header nav:global(.site-nav) {
+  gap: clamp(18px, 3vw, 46px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 930px) {
+  .logo {
+    font-size: 1.65rem;
+  }
+}
+
+@media (max-width: 795px) {
+  .header {
+    margin-bottom: calc(76px - var(--header));
+  }
+
+  .header nav:global(.site-nav) {
+    gap: 0;
+  }
+
+  .logo {
+    gap: 6px;
+    font-size: 1.58rem;
+  }
+
+  .logo svg {
+    width: 32px;
+  }
+}
+
+@media (max-width: 410px) {
+  .logo {
+    gap: 4px;
+    font-size: 1.37rem;
+  }
+
+  .logo svg {
+    width: 26px;
+  }
+}
+
+@media (max-width: 349px) {
+  .logo {
+    font-size: 1.23rem;
+  }
+
+  .logo svg {
+    width: 22px;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}

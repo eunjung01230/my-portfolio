@@ -5,7 +5,9 @@
   display: flex;
   align-items: center;
   height: var(--header);
-  padding-inline: clamp(20px, 4vw, 64px);
+  /* 오른쪽 끝을 노트와 맞춰 보기 전환이 같은 자리에 온다. */
+  padding-inline: clamp(20px, 4vw, 64px)
+    max(var(--gutter), (100% - var(--container)) / 2);
 }
 
 .title {
@@ -24,21 +26,6 @@
 .blog:hover {
   text-decoration: underline;
   text-underline-offset: 6px;
-}
-
-/* 하늘색이 바뀌어도 읽히도록 보기 전환도 하늘의 글자색을 쓴다. */
-.header nav {
-  background: color-mix(in srgb, var(--ink) 12%, transparent);
-}
-
-.header nav a,
-.header nav a:hover {
-  color: var(--ink);
-}
-
-.header nav a[aria-current] {
-  background: var(--ink);
-  color: var(--on-ink);
 }
 
 .lead {
@@ -203,6 +190,19 @@
 
   .phones img + img {
     display: none;
+  }
+}
+
+@media (max-width: 795px) {
+  .blog {
+    margin-right: 10px;
+  }
+}
+
+@media (max-width: 349px) {
+  .blog {
+    margin-right: 5px;
+    font-size: 0.875rem;
   }
 }
 

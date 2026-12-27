@@ -10,5 +10,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const details = projects
     .filter((project) => project.detail)
     .map((project) => `projects/${project.slug}/`);
-  return ["", "flight/", ...details].map((path) => ({ url: siteUrl + path }));
+  return ["", "note/", "flight/", ...details].map((path) => ({ url: siteUrl + path }));
 }

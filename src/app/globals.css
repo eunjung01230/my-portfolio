@@ -75,6 +75,15 @@
     --paper-1: #2f57b4;
     --paper-2: #1d3f94;
   }
+
+  :root[data-theme="dark"] .view-switch {
+    --switch: #1d3477;
+    --switch-text: #cbd7f2;
+    --switch-hover: #2b4387;
+    --switch-hover-text: #ffffff;
+    --switch-on: #f1f5ff;
+    --switch-on-text: #101a34;
+  }
 }
 
 *,
@@ -346,30 +355,102 @@ svg {
   color: var(--accent);
 }
 
+/* 브리프·노트·비행 전환. 하늘색이 바뀌는 비행 화면에서도 같은 모양이 되게 색을 따로 정한다. */
 .view-switch {
+  --switch: #f0f3fa;
+  --switch-text: #4d5872;
+  --switch-hover: #e3e9f9;
+  --switch-hover-text: #244bdb;
+  --switch-on: #121c35;
+  --switch-on-text: #ffffff;
+  position: relative;
+  z-index: 6;
   display: flex;
+  flex-shrink: 0;
+  gap: 1px;
+  height: 44px;
   margin-left: clamp(16px, 2.4vw, 32px);
-  padding: 3px;
-  border-radius: 24px;
-  background: var(--soft);
-  font-size: 0.9375rem;
-  font-weight: 650;
+  padding: 4px;
+  border-radius: 50px;
+  background: var(--switch);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
   white-space: nowrap;
 }
 
 .view-switch a {
-  padding: 6px 15px;
-  border-radius: 24px;
-  color: var(--muted);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 14px;
+  border-radius: 40px;
+  color: var(--switch-text);
+  transition:
+    color 0.18s,
+    background 0.18s;
+}
+
+.view-switch svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .view-switch a:hover {
-  color: var(--text);
+  background: var(--switch-hover);
+  color: var(--switch-hover-text);
 }
 
 .view-switch a[aria-current] {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--switch-on);
+  color: var(--switch-on-text);
+}
+
+.view-switch a::after {
+  content: attr(data-tip) / "";
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: #121c35;
+  color: #ffffff;
+  font-size: 0.83rem;
+  font-weight: 400;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -6px);
+  pointer-events: none;
+  transition:
+    opacity 0.13s,
+    transform 0.13s,
+    visibility 0.13s;
+}
+
+.view-switch a:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (hover: hover) {
+  .view-switch a:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+    transition-delay: 0.23s;
+  }
+}
+
+.menu-button {
+  display: none;
 }
 
 .theme-toggle {
@@ -465,23 +546,80 @@ svg {
   }
 }
 
-@media (max-width: 900px) {
+/* 세 가지 보기 전환이 들어가고 남는 자리에 맞춰 메뉴를 줄인다. */
+@media (max-width: 1100px) {
   .wide-only {
     display: none;
   }
 
+  .view-switch a {
+    padding-inline: 10px;
+  }
+}
+
+@media (max-width: 970px) {
+  .view-switch {
+    font-size: 0.875rem;
+  }
+
+  .view-switch svg {
+    display: none;
+  }
+}
+
+/* 메뉴는 버튼 안으로 접고, 보기 전환은 늘 보이게 둔다. */
+@media (max-width: 795px) {
+  .menu-button {
+    display: grid;
+    place-items: center;
+    order: 1;
+    flex-shrink: 0;
+    width: 34px;
+    height: 44px;
+    margin-left: 14px;
+  }
+
+  .menu-button svg {
+    width: 26px;
+  }
+
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    right: var(--gutter);
+    left: var(--gutter);
+    z-index: 7;
+    display: none;
+    gap: 0;
+    padding: 12px 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--panel);
+    box-shadow: 0 8px 24px rgb(35 51 87 / 0.1);
+  }
+
+  .site-nav[data-open="true"] {
+    display: grid;
+  }
+
+  .site-nav .wide-only {
+    display: block;
+  }
+
+  .view-switch {
+    margin-left: 0;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 900px) {
   .site-footer {
     --art: url("../images/brand/brand-day-m.webp");
     min-height: max(420px, 66vw);
   }
 }
 
-/* 휴대폰에서는 첫 화면의 버튼으로 노트와 비행을 오간다. */
 @media (max-width: 600px) {
-  .view-switch {
-    display: none;
-  }
-
   :root {
     --space-section: 54px;
     --space-title: 18px;
@@ -496,6 +634,23 @@ svg {
   }
 }
 
+/* 휴대폰에서는 이름과 보기 전환이 붙으므로 본명만 남긴다. */
+@media (max-width: 440px) {
+  .site-name > span {
+    display: none;
+  }
+
+  .view-switch {
+    height: 42px;
+    padding: 3px;
+    font-size: 0.82rem;
+  }
+
+  .view-switch a {
+    padding-inline: 8px;
+  }
+}
+
 @media (max-width: 380px) {
   .site-title {
     gap: 6px;
@@ -505,17 +660,25 @@ svg {
   .site-title svg {
     width: 24px;
   }
-
-  .site-nav {
-    gap: 10px;
-    font-size: 0.9375rem;
-  }
 }
 
-/* 아주 좁은 화면에서는 이름과 메뉴가 붙으므로 본명만 남긴다. */
-@media (max-width: 340px) {
-  .site-header .site-name > span {
-    display: none;
+@media (max-width: 349px) {
+  .view-switch {
+    font-size: 0.79rem;
+  }
+
+  .view-switch a {
+    padding-inline: 6px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    margin: 0 -4px 0 2px;
+  }
+
+  .menu-button {
+    width: 28px;
+    margin-left: 4px;
   }
 }
 

@@ -14,7 +14,7 @@ const sections = [
 /** 노트 화면의 구역 메뉴. 지금 읽는 구역을 표시한다. */
 export default function SectionNav() {
   const [active, setActive] = useState("");
-  const home = usePathname() === "/";
+  const inNote = usePathname().startsWith("/note");
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -40,10 +40,10 @@ export default function SectionNav() {
       children: text,
     };
     // 같은 화면에서는 일반 링크를 쓴다. Link 는 주소에 ?utm 같은 꼬리표가 있으면 이동하지 않는다.
-    return home ? (
+    return inNote ? (
       <a key={id} href={`#${id}`} {...props} />
     ) : (
-      <Link key={id} href={`/#${id}`} {...props} />
+      <Link key={id} href={`/note/#${id}`} {...props} />
     );
   });
 }

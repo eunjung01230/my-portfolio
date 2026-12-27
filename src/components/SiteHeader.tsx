@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { blogUrl } from "@/data/profile";
+import HeaderMenu from "./HeaderMenu";
 import PlaneMark from "./PlaneMark";
 import ReadingPlane from "./ReadingPlane";
 import SectionNav from "./SectionNav";
@@ -15,12 +16,12 @@ export default function SiteHeader({ view }: { view?: "note" }) {
           <PlaneMark />
           <SiteName />
         </Link>
-        <nav className="site-nav" aria-label="주요 메뉴">
+        <HeaderMenu>
           <SectionNav />
           <a className="wide-only" href={`${blogUrl}/`}>
             블로그 ↗
           </a>
-        </nav>
+        </HeaderMenu>
         <ViewSwitch current={view} />
         <ThemeToggle />
       </div>
