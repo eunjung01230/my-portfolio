@@ -3,7 +3,7 @@
   grid-template-columns: 1.02fr 0.98fr;
   gap: 6%;
   align-items: center;
-  padding: clamp(44px, 4.45vw, 78px) 0 clamp(62px, 5.65vw, 96px);
+  padding: clamp(44px, 4.45vw, 78px) 0 clamp(70px, 5.65vw + 8px, 104px);
 }
 
 .name {
@@ -105,6 +105,14 @@
 
 .repo:hover {
   color: var(--brief-point);
+}
+
+/* 첫 화면을 꽉 채워, 다음 구역의 제목만 아래에 걸려 보이지 않게 한다. 92px 은 머리말과 그 아래 여백이다.
+   아주 높은 창에서는 폴더까지 다 보이므로 늘리지 않는다. */
+@media (min-width: 796px) and (min-aspect-ratio: 4/3) and (max-height: 1100px) {
+  .hero {
+    min-height: calc(100svh - 92px);
+  }
 }
 
 @media (max-width: 1100px) {

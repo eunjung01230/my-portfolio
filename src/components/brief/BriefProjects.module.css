@@ -1,6 +1,6 @@
 .projects {
-  /* 메뉴로 오면 첫 줄 폴더에서 문서가 올라올 자리까지 보여 준다. */
-  scroll-margin-top: calc(clamp(80px, 9vw, 130px) + 12px - var(--header));
+  /* 메뉴로 오면 첫 줄 폴더에서 문서가 올라올 자리까지만 보여 준다. 더 띄우면 위 카드의 끝이 보인다. */
+  scroll-margin-top: calc(clamp(80px, 9vw, 130px) - 20px - var(--header));
 }
 
 .heading {
@@ -435,7 +435,7 @@
 
 @media (max-width: 795px) {
   .projects {
-    scroll-margin-top: calc(clamp(78px, 22vw, 127px) + 12px - var(--header));
+    scroll-margin-top: calc(clamp(78px, 22vw, 99px) + 16px - var(--header));
   }
 
   .heading {

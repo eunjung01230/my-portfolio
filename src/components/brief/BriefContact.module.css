@@ -6,7 +6,6 @@
   margin-top: 80px;
   padding: 38px 0 65px;
   border-top: 2px solid;
-  scroll-margin-top: calc(12px - var(--header));
 }
 
 .email {

@@ -59,10 +59,13 @@ export default function FolderGrid({
     }
     event.preventDefault();
     setOpen({ slug, tapped: true });
-    // 펼친 문서가 화면 위로 잘리면 가운데로 옮긴다.
+    // 펼친 문서가 고정된 머리말에 가리면 가운데로 옮긴다.
+    const header = parseFloat(
+      getComputedStyle(document.documentElement).scrollPaddingTop,
+    );
     const folder = event.currentTarget;
     const { top, bottom, width } = folder.getBoundingClientRect();
-    if (top < Math.min(width * 0.43, 192) || bottom > innerHeight - 12) {
+    if (top < header + Math.min(width * 0.43, 192) || bottom > innerHeight - 12) {
       folder.scrollIntoView({ block: "center" });
     }
   }

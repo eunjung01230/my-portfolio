@@ -1,13 +1,23 @@
 .header {
   /* 접힌 메뉴는 이 머리말의 너비를 그대로 쓴다. */
   --gutter: 0px;
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   /* 노트, 비행과 같은 높이에 보기 전환을 놓고 남는 만큼 아래를 비운다. */
   height: var(--header);
   margin-bottom: calc(92px - var(--header));
+}
+
+/* 본문 폭보다 넓게, 화면 끝까지 바탕을 깔아 지나가는 내용을 가린다. */
+.header::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: var(--brief-paper);
 }
 
 .logo {
