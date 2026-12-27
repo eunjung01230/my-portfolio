@@ -33,7 +33,7 @@ export type ProblemCase = {
   teamwork?: string;
   code?: { caption: string; body: string };
   insights: string[];
-  /** 블로그 글 경로 (/projects/ 뒤) */
+  /** 블로그 글 경로 (/projects/ 뒤). 일반 글은 / 로 시작하는 주소 전체 */
   post: string;
   pr: string;
 };
@@ -325,6 +325,65 @@ if (hoursCheck) {
           ],
           post: "chagok/05-report-metrics/",
           pr: "https://github.com/OneMonthproJect/chagok-backend/pull/243",
+        },
+        {
+          title: "눈으로 넘긴 접근성 위반 53건을 찾아 0건으로 줄였습니다",
+          symptom:
+            "단위 시험은 모두 통과했지만, 브라우저에서 접근성 자동 검사(axe)를 돌리자 위반이 53건 나왔습니다. 눈으로 볼 때는 넘어갔던 것들입니다.",
+          cause:
+            "작은 글자와 회색 배지의 색이 배경과 충분히 구분되지 않았습니다. 메뉴와 카드에는 설명을 따로 붙여, 화면에 보이는 글자와 화면 낭독기가 읽는 이름이 어긋났습니다.",
+          results: [
+            {
+              metric: "axe 위반",
+              before: "53건",
+              after: "0건",
+              note: "WCAG 2.0·2.1 A·AA와 권장 규칙 기준",
+            },
+            { metric: "회색 배지 글자 대비", before: "4.24:1", after: "5.12:1" },
+            {
+              metric: "로그인 작은 글자 대비",
+              before: "3.26:1",
+              after: "4.59:1",
+              note: "WCAG AA 기준은 4.5:1",
+            },
+          ],
+          steps: [
+            {
+              title: "보이는 글자를 이름에 그대로",
+              body: "이름을 통째로 새로 적는 대신, 보이는 글자는 두고 부족한 말만 숨겨서 덧붙였습니다. 화면에 보이는 대로 말해도 음성 명령이 메뉴를 찾을 수 있게 하기 위해서입니다.",
+            },
+            {
+              title: "키보드로 메뉴 건너뛰기",
+              body: "첫 Tab에 본문 바로가기가 나타나, 메뉴를 하나씩 지나지 않고 본문으로 갑니다. 평소에는 보이지 않아 화면 디자인은 그대로입니다.",
+            },
+            {
+              title: "다시 생기지 않게 막기",
+              body: "11개 화면에서 위반이 하나라도 나오면 실패하는 검사를 CI에 넣었습니다. 이 검사가 고치기 전 코드에서 실패하는 것도 확인했습니다.",
+            },
+          ],
+          teamwork:
+            "CI를 바꾸지 않는다는 팀 결정과 달라서, 넣을지와 시점을 PR 맨 위에 적어 물었습니다. 팀원이 사후 리뷰를 조건으로 동의한 뒤 머지했습니다.",
+          code: {
+            caption: "메뉴 건수: 보이는 숫자는 두고 부족한 말만 숨김",
+            body: `// 화면: 예약 현황 3
+// 이름: 예약 현황, 오늘 예약 3건
+
+<span className="visually-hidden">
+  , {c.label}{" "}
+</span>
+<span className="menu-count">
+  {c.value}
+</span>
+<span className="visually-hidden">
+  {c.unit}
+</span>`,
+          },
+          insights: [
+            "도움이 되라고 붙인 이름이 오히려 화면과 어긋날 수 있습니다. 새로 적기 전에 보이는 글자부터 살립니다.",
+            "자동 검사 0건이 접근성 완료를 뜻하지는 않습니다. NVDA, VoiceOver 같은 화면 낭독기로는 아직 확인하지 못했습니다.",
+          ],
+          post: "/frontend/2026/12/09/keyboard-and-screen-reader.html",
+          pr: "https://github.com/OneMonthproJect/chagok-frontend/pull/298",
         },
       ],
     },

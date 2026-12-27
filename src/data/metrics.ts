@@ -52,7 +52,7 @@ export const metrics: Metric[] = [
   {
     id: "axe",
     slug: "chagok",
-    caseNumber: 2,
+    caseNumber: 5,
     title: "차곡, 접근성 자동 검사 위반",
     before: "53건",
     result: "0건",

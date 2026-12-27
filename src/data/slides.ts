@@ -122,6 +122,25 @@ export const caseSlides: Record<string, CaseSlides> = {
       caption: "비율은 서버 한 곳에서 계산하고 분모와 함께 표시",
     },
   },
+  "/frontend/2026/12/09/keyboard-and-screen-reader.html": {
+    label: "접근성 개선",
+    before: {
+      rows: [
+        ["메뉴 건수", "보이는 숫자를 숨기고 이름을 따로 붙임"],
+        ["회색 배지", "글자 대비 4.24:1", "기준 4.5:1에 못 미침"],
+        ["키보드", "메뉴를 하나씩 지나야 본문"],
+      ],
+      caption: "axe 위반 53건",
+    },
+    after: {
+      rows: [
+        ["메뉴 건수", "보이는 숫자를 살리고 부족한 말만 숨겨 덧붙임"],
+        ["회색 배지", "글자 대비 5.12:1", "기준 4.5:1을 넘김"],
+        ["키보드", "첫 Tab에서 본문 바로가기"],
+      ],
+      caption: "axe 위반 0건",
+    },
+  },
   "nolibang/03-db-round-trip/": {
     label: "DB 왕복 줄이기",
     before: {

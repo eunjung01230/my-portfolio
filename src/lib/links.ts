@@ -2,7 +2,9 @@ import type { Source } from "@/data/evidence";
 import { blogUrl } from "@/data/profile";
 import { findProject, type Project } from "@/data/projects";
 
-export const blogProject = (path: string) => `${blogUrl}/projects/${path}`;
+/** / 로 시작하면 일반 글, 아니면 프로젝트 글 */
+export const blogProject = (path: string) =>
+  path.startsWith("/") ? `${blogUrl}${path}` : `${blogUrl}/projects/${path}`;
 
 export const casePath = (slug: string, number: number) =>
   `/projects/${slug}/#case-${number}`;

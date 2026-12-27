@@ -100,10 +100,7 @@ export const skills: Skill[] = [
         slug: "chagok",
         title: "접근성 자동 검사 위반 정리",
         result: "axe 위반 53건 → 0건. 화면 낭독기로는 아직 확인하지 못했습니다.",
-        source: {
-          pr: "chagok-frontend#298",
-          post: "chagok/08-frontend-performance/",
-        },
+        source: { case: ["chagok", 5] },
       },
       {
         slug: "tanchunrun",
@@ -375,10 +372,7 @@ export const stack: { title: string; items: Tech[] }[] = [
           {
             slug: "chagok",
             text: "색 대비와 링크 이름을 고쳐 자동 검사 위반 53건 → 0건",
-            source: {
-              pr: "chagok-frontend#298",
-              post: "chagok/08-frontend-performance/",
-            },
+            source: { case: ["chagok", 5] },
           },
         ],
       },
