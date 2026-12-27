@@ -1,13 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import Roles from "@/components/Roles";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
-import { pdfFile } from "@/lib/pdf";
+import { allPdfFile } from "@/lib/pdf";
 import { prefersReducedMotion } from "@/lib/motion";
 import { keepTogether } from "@/lib/text";
 import styles from "./Hero.module.css";
@@ -137,11 +136,8 @@ export default function Hero() {
             <a className="button" href="#results">
               무엇을 고쳤는지 보기
             </a>
-            <Link className="text-link" href="/flight/">
-              비행하며 둘러보기
-            </Link>
-            <a className="text-link" {...pdfFile()}>
-              포트폴리오 PDF ↓
+            <a className="text-link" {...allPdfFile}>
+              전체 PDF 받기 (ZIP) ↓
             </a>
           </p>
         </div>

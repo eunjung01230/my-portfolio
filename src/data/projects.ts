@@ -98,6 +98,10 @@ export const projects: Project[] = [
         alt: "차곡 운영 분석 화면. 비율 옆에 분모가 함께 보인다",
       },
     ],
+    shareImage: {
+      url: "og-note.jpg",
+      alt: "막힌 곳을 찾아 끝까지 고칩니다. 차곡 예약 현황 화면",
+    },
     detail: {
       scope: [
         {

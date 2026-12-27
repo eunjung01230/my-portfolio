@@ -1,11 +1,12 @@
 // out/slides/<이름>/ 장표를 크롬으로 인쇄해 out/pdf/<이름>.pdf 를 만든다. npm run build 뒤에 자동으로 돈다.
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { mkdir, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
+import { zip } from "./zip.mjs";
 
 const out = path.resolve(import.meta.dirname, "../out");
 const basePath = "/my-portfolio/";
@@ -72,10 +73,26 @@ async function print(name) {
   console.log(`PDF: ${name}.pdf ${pages}쪽, ${Math.round(pdf.length / 1024)}KB`);
 }
 
+/** 모든 PDF 를 out/pdf/all.zip 으로 묶는다. 파일 이름은 노트 화면에서 하나씩 받을 때와 같다. */
+async function bundle(names) {
+  const html = await readFile(path.join(out, "note", "index.html"), "utf8");
+  const files = await Promise.all(
+    names.toSorted().map(async (name) => {
+      const link = html.match(new RegExp(`/pdf/${name}\\.pdf" download="([^"]+)"`));
+      if (!link) throw new Error(`노트 화면에 ${name}.pdf 를 받는 링크가 없습니다.`);
+      return { name: link[1], data: await readFile(path.join(out, "pdf", `${name}.pdf`)) };
+    }),
+  );
+  const body = zip(files);
+  await writeFile(path.join(out, "pdf", "all.zip"), body);
+  console.log(`ZIP: all.zip PDF ${files.length}개, ${Math.round(body.length / 1024)}KB`);
+}
+
 try {
   await mkdir(path.join(out, "pdf"), { recursive: true });
   const entries = await readdir(path.join(out, "slides"), { withFileTypes: true });
   const names = entries.filter((entry) => entry.isDirectory()).map(({ name }) => name);
+  const all = [...names];
   const failed = [];
   // 크롬을 한꺼번에 띄우면 컴퓨터가 버거우므로 네 개씩 돌린다.
   async function work() {
@@ -85,6 +102,7 @@ try {
   }
   await Promise.all([work(), work(), work(), work()]);
   if (failed.length > 0) throw new Error(failed.join("\n"));
+  await bundle(all);
 } finally {
   server.closeAllConnections();
   server.close();

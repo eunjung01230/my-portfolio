@@ -22,7 +22,7 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 | `src/data/brief.ts` | 브리프 화면에만 쓰는 짧은 문구, 폴더 색과 아이콘. 프로젝트를 더하면 `folders`에도 하나 더합니다 |
 | `src/data/slides.ts` | PDF 장표에만 쓰는 Before/After 그림, 코드, 시스템 구조. 나머지 글과 숫자는 위 파일에서 가져옵니다 |
 | `src/images/` | 프로젝트 화면(WebP)과 `brand/` 그림 |
-| `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630). 프로젝트마다 다르게 하려면 `projects.ts`의 `shareImage`에 적습니다 |
+| `public/og.jpg` | 링크를 공유할 때 보이는 그림 (1200×630). 노트와 차곡 상세는 `og-note.jpg`를 씁니다. 프로젝트마다 다르게 하려면 `projects.ts`의 `shareImage`에 적습니다 |
 
 프로젝트마다 보이는 **블로그 글 목록**은 직접 적지 않습니다. `npm run build` 앞에 `scripts/sync-blog.mjs`가 블로그의 `portfolio.json`을 받아 `src/data/blog-posts.json`에 저장합니다. 받지 못하면 저장된 목록을 씁니다. 매일 오전 6시쯤 자동으로 다시 배포되므로, 블로그에 올린 글은 늦어도 다음 날 보입니다. 바로 반영하려면 GitHub Actions에서 Deploy를 직접 실행합니다.
 
@@ -46,7 +46,7 @@ http://localhost:3000/my-portfolio 에서 확인합니다. 배포 전에는 `npm
 
 ## PDF
 
-`npm run build`가 끝나면 `scripts/make-pdf.mjs`가 장표를 크롬으로 인쇄해 `out/pdf/`에 넣습니다. 전체 포트폴리오와, `detail`이 있는 프로젝트마다, 그 안의 해결한 문제마다 하나씩 생깁니다. 크롬이 다른 위치에 있으면 `CHROME_PATH`에 적습니다.
+`npm run build`가 끝나면 `scripts/make-pdf.mjs`가 장표를 크롬으로 인쇄해 `out/pdf/`에 넣습니다. 전체 포트폴리오와, `detail`이 있는 프로젝트마다, 그 안의 해결한 문제마다 하나씩 생깁니다. 노트 첫 화면에서는 이 PDF를 모두 묶은 `all.zip`을 받습니다. 크롬이 다른 위치에 있으면 `CHROME_PATH`에 적습니다.
 
 글이 한 장을 넘치면 빌드가 멈추고 어느 PDF인지 알려 줍니다. 사례를 새로 쓰면 `slides.ts`에 그림도 더해야 합니다. `npm run dev`에서는 PDF가 없으므로 `/slides/portfolio/`에서 모양을 확인합니다.
 

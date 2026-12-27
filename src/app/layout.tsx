@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { intro } from "@/data/brief";
 import { profile } from "@/data/profile";
 import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/metadata";
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
         url: "og.jpg",
         width: 1200,
         height: 630,
-        alt: `${profile.headline.join(" ")}. ${title}`,
+        alt: `${intro.title.join(" ")}. ${title}. 주요 개선 결과 네 가지`,
       },
     ],
   },

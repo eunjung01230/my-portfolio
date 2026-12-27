@@ -12,7 +12,7 @@ import Shot from "@/components/Shot";
 import PageFade from "@/components/PageFade";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { blogUrl, process, resume } from "@/data/profile";
+import { blogUrl, process, profile, resume } from "@/data/profile";
 import { projects, type Project } from "@/data/projects";
 import { blogProject, casePath, projectLinks } from "@/lib/links";
 import { pageMetadata } from "@/lib/metadata";
@@ -26,7 +26,11 @@ export function generateMetadata(
   _props: unknown,
   parent: ResolvingMetadata,
 ): Promise<Metadata> {
-  return pageMetadata({ title: "노트", description }, parent);
+  const shareImage = {
+    url: "og-note.jpg",
+    alt: `${profile.headline.join(" ")}. 차곡 예약 현황 화면`,
+  };
+  return pageMetadata({ title: "노트", description, shareImage }, parent);
 }
 
 function Links({ project }: { project: Project }) {
